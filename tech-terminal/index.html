@@ -4,34 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tech Terminal – peer-to-peer phone marketplace</title>
-<meta name="claude:search" content="Tech Terminal is a peer-to-peer marketplace for buying and selling used phones. Sellers create a profile, pick a brand and model, enter condition, storage, battery health and price, and new listings appear live on a departure-board style sign that cycles through brands until a brand button is picked. Looks like an airport or train station departures display; also browsable as a classifieds list with seller profiles.">
+<meta name="claude:search" content="Tech Terminal is a peer-to-peer marketplace for buying and selling used phones. Sellers create a profile, upload photos, pick a brand and model and set a price; new listings appear live on a split-flap departure-board sign that pages through brands. Buyers can filter, search, save favourites, rate sellers and report listings. Looks like an airport or train station departures display.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--case:#2b2f36;--case2:#1f2227;--dark:#0e0f12;--panel:#1b3580;--row:#2c52a8;--ink:#f2f5ff;--dim:#b9c5ea;--amber:#e8a83a;--bg:#eef0f5;--text:#1c2030}
+:root{--bg:#f2f4f9;--card:#fff;--text:#161a2b;--mut:#5f6784;--line:#e1e5f0;--brand:#1b3580;--brand2:#2c52a8;--amber:#e8a83a;--ok:#2e9e5b;--bad:#c0392b;--case:#2b2f36;--case2:#1f2227;--dark:#0e0f12;--panel:#1b3580;--dim:#b9c5ea;--sh:0 1px 2px #1a224014,0 10px 28px -14px #1a224050}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Verdana,"DejaVu Sans",system-ui,sans-serif;font-size:14px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;flex-wrap:wrap}
-header.top h1{margin:0;font-size:20px;letter-spacing:.5px}
-header.top h1 span{color:#2c52a8}
-.hr{display:flex;gap:10px;align-items:center}
-.btn{border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--amber);color:#2a1d00}
-.btn:hover{filter:brightness(1.07)}
-.btn:disabled{opacity:.5}
-.btn.ghost{background:transparent;border:1px solid #9aa3bd;color:var(--text);font-weight:600}
-.btn.danger{background:#c0392b;color:#fff}
-.who{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfd5e6;border-radius:99px;padding:4px 14px 4px 4px;cursor:pointer;font:inherit;color:var(--text)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+/* header */
+header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:#fffffff0;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand svg{flex:none}
+.brand b{font-weight:700;letter-spacing:.6px;font-size:17px;display:block;line-height:1.1}
+.brand b span{color:var(--brand2)}
+.brand small{display:block;color:var(--mut);font-size:11.5px}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);background:#eef1f8;border-radius:99px;padding:5px 11px;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#aab2c8;display:inline-block}
+.pill.live i{background:var(--ok);box-shadow:0 0 0 0 #2e9e5b80;animation:pulse 2s infinite}
+.pill.demo i{background:var(--amber)}
+@keyframes pulse{70%{box-shadow:0 0 0 7px #2e9e5b00}100%{box-shadow:0 0 0 0 #2e9e5b00}}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;background:var(--amber);color:#2a1d00;transition:filter .15s,transform .05s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sec{background:#e9edf8;color:var(--brand)}
+.btn.ghost{background:transparent;border:1px solid #c5ccdf;color:var(--text);font-weight:500}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+.icon-btn{border:1px solid #c5ccdf;background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.icon-btn:hover{border-color:var(--brand2)}
+.who{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #c5ccdf;border-radius:99px;padding:3px 14px 3px 3px;cursor:pointer;font-weight:500}
+.who:hover{border-color:var(--brand2)}
 .avatar{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
-.status{font-size:12px;color:#5a6280;padding:0 24px 6px}
-.status b{color:#c0392b}.status .dot{color:#2e9e5b}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.rods{display:flex;justify-content:space-between;padding:0 18%;height:70px}
+/* board */
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+.intro{padding:22px 4px 0;display:flex;justify-content:space-between;gap:16px;align-items:end;flex-wrap:wrap}
+.intro h1{margin:0;font-size:24px;letter-spacing:-.3px}
+.intro p{margin:4px 0 0;color:var(--mut)}
+.rods{display:flex;justify-content:space-between;padding:0 18%;height:56px}
 .rods i{width:22px;background:linear-gradient(90deg,#585c66,#4a4e58 60%,#3c3f48);display:block;position:relative}
 .rods i:after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:26px;background:var(--case2);border-radius:4px 4px 0 0}
-.board{background:var(--case);border-radius:10px 10px 0 0;padding:10px;display:grid;grid-template-columns:150px 1fr 1fr 150px;gap:10px;box-shadow:0 18px 30px -12px #0006}
+.board{background:var(--case);border-radius:12px 12px 0 0;padding:10px;display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr) 150px;gap:10px;box-shadow:0 22px 34px -14px #0007}
 .plat{background:var(--dark);border-radius:6px;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
-.plat .n{font-size:84px;line-height:1;font-weight:400}
+.plat .n{font-size:84px;line-height:1}
 .plat .l{font-size:22px;margin-top:10px}
 .plat .bar{width:100px;height:5px;background:var(--amber);margin-top:16px}
-.panel{position:relative;background:var(--panel);border-radius:6px;padding:14px 12px 12px;color:var(--ink);min-width:0;container-type:inline-size}
+.panel{position:relative;background:var(--panel);border-radius:6px;padding:14px 12px 12px;color:#f2f5ff;min-width:0;container-type:inline-size}
+.pprog{position:absolute;left:0;right:0;top:0;height:3px;background:#0003;border-radius:6px 6px 0 0;overflow:hidden}.pprog i{display:block;height:100%;width:0;background:var(--amber)}
 .pin{--tw:calc(100cqw/37)}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .grp{display:flex}
@@ -40,7 +62,7 @@ header.top h1 span{color:#2c52a8}
 .r{display:flex;margin-bottom:5px}
 .r .grp+.grp{margin-left:var(--tw)}
 .r:not(.empty){cursor:pointer}
-.r:not(.empty):hover .tile{box-shadow:0 0 0 1px var(--amber)}
+.r:not(.empty):hover .tile,.r:not(.empty):focus-visible .tile{box-shadow:0 0 0 1px var(--amber)}
 .tile{position:relative;width:calc(var(--tw) - 2px);height:calc(var(--tw)*2.2);margin:0 1px;perspective:220px;font:700 calc(var(--tw)*1.5)/1 "DejaVu Sans Mono",Menlo,Consolas,monospace;color:#f5f1e6;flex:none}
 .tile>div{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#0b0d12;backface-visibility:hidden}
 .tile i{position:absolute;left:0;right:0;height:calc(var(--tw)*2.2);line-height:calc(var(--tw)*2.2);text-align:center;font-style:normal}
@@ -49,67 +71,120 @@ header.top h1 span{color:#2c52a8}
 .tile .u i,.tile .fu i{top:0}.tile .l i,.tile .fl i{bottom:0}
 .tile .fu,.tile .fl{background:#171a22;transform:rotateX(90deg)}
 .amber .tile{color:var(--amber)}
-.foot{color:#e7c27a;font-size:13px;padding:10px 0 0}
-.gate{background:var(--case);border-radius:0 0 10px 10px;margin-top:2px;padding:12px 12px 10px;position:relative;border-top:1px solid #0004}
-.gate .bar2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.gate .chips{display:flex;gap:6px;flex-wrap:wrap}.gate input{background:#14161b;color:#fff;border:1px solid #3a3f4b;border-radius:4px;padding:7px 10px;width:210px;font-size:13px}.gate input::placeholder{color:#7d8498}.gate input:focus{outline:1px solid var(--amber)}
-.gate .chip{padding:7px 12px;background:#14161b;color:#cfd6ee;border-color:#3a3f4b}
-.gate .chip.live{border-color:var(--amber);color:#fff}
-.gate .chip.on{background:var(--amber);color:#2a1d00;border-color:var(--amber);font-weight:700}
-.gate .chip small{opacity:.65;margin-left:5px}
-.gate .hint{color:#8d94a8;font-size:11.5px;margin-top:8px}
-.pprog{position:absolute;left:0;right:0;top:0;height:3px;background:#0003;border-radius:6px 6px 0 0;overflow:hidden}.pprog i{display:block;height:100%;width:0;background:var(--amber)}
-section.browse{margin:34px auto 60px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.chip{border:1px solid #a9b1c9;background:#fff;border-radius:4px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px;color:var(--text)}
-.chip.on{background:#1b3580;color:#fff;border-color:#1b3580}
-input,select,textarea{font:inherit;padding:9px 10px;border:1px solid #b5bcd1;border-radius:8px;background:#fff;color:var(--text);width:100%}
-.tools input,.tools select{width:auto}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{background:#fff;border-radius:10px;padding:14px;cursor:pointer;border:1px solid #dde1ee;display:flex;flex-direction:column;gap:4px}
-.card:hover{border-color:#2c52a8}
-.card .m{font-weight:700;font-size:15px}
-.card .p{color:#1b3580;font-weight:700;font-size:16px}
-.card .s{color:#5a6280;font-size:12.5px}
-.tag{display:inline-block;background:#e5e9f6;border-radius:4px;padding:1px 6px;font-size:11.5px;margin-right:4px}
-.back{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px;z-index:9}
-.back.show{display:flex}
-.modal{background:#fff;border-radius:12px;width:100%;max-width:520px;padding:22px}
-.modal h2{margin:0 0 14px}
+.foot{color:#e7c27a;font-size:13px;padding:10px 0 0;min-height:30px}
+.gate{background:var(--case);border-radius:0 0 12px 12px;margin-top:2px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.gate .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #3a3f4b;background:#14161b;color:#cfd6ee;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px}
+.chip:hover{border-color:#6c748a}
+.chip.live{border-color:var(--amber);color:#fff}
+.chip.on{background:var(--amber);color:#2a1d00;border-color:var(--amber);font-weight:700}
+.chip small{opacity:.65;margin-left:5px}
+.gate .tools{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.gate input[type=search]{background:#14161b;color:#fff;border:1px solid #3a3f4b;border-radius:6px;padding:8px 10px;width:220px;font-size:13px}
+.gate input::placeholder{color:#7d8498}
+.gate .fbtn{background:#14161b;border:1px solid #3a3f4b;color:#cfd6ee;border-radius:6px;padding:8px 12px;cursor:pointer;font-size:13px}
+.gate .fbtn.on{border-color:var(--amber);color:#fff}
+.gate .fbtn b{background:var(--amber);color:#2a1d00;border-radius:99px;padding:0 7px;margin-left:6px;font-size:12px}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{background:#2a2f3a;color:#e8ecf8;border:0;border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
+.fchip:after{content:" ×";opacity:.7}
+.hint{color:#8d94a8;font-size:12px}
+/* forms */
+input,select,textarea{font:inherit;padding:10px 11px;border:1px solid #c5ccdf;border-radius:9px;background:#fff;color:var(--text);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #2c52a833;border-color:var(--brand2)}
+label{display:block;font-size:12px;font-weight:600;color:#4a5170;margin:12px 0 5px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;font-size:12px;font-weight:700;color:#4a5170;margin:10px 0 4px}
-.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:13.5px;margin:6px 0}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;font-size:13.5px;margin:6px 0;color:var(--text)}
 .chk input{width:auto}
+/* modal */
+.back{position:fixed;inset:0;background:#0a0f2299;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:28px 12px;z-index:20}
+.back.show{display:flex;animation:fade .15s}
+@keyframes fade{from{opacity:0}}
+.modal{position:relative;background:#fff;border-radius:16px;width:100%;max-width:540px;padding:24px;box-shadow:0 30px 60px -20px #0006;animation:rise .2s}
+.modal.wide{max-width:860px}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+.modal h2{margin:0 0 4px;font-size:20px;letter-spacing:-.2px}
+.modal .sub{color:var(--mut);margin:0 0 8px}
+.mx{position:absolute;right:12px;top:10px;border:0;background:#eef1f8;border-radius:50%;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer;color:var(--mut)}
+.mx:hover{background:#dfe5f4}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;margin:8px 0}
-.kv div:nth-child(odd){color:#5a6280}
-.big{font-size:28px;font-weight:700;color:#1b3580}
-.note{background:#fff6e0;border-radius:8px;padding:10px;font-size:12.5px;margin-top:12px}
+.note{background:#fff6e0;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:12px}
 .note.blue{background:#e8eefc}
-.err{color:#c0392b;font-size:12.5px;margin-top:8px;min-height:16px}
-.linkbtn{background:none;border:0;color:#2c52a8;font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.err{color:var(--bad);font-size:12.5px;margin-top:8px;min-height:16px}
+.tag{display:inline-block;background:#e9edf8;color:#2b3a6b;border-radius:6px;padding:2px 8px;font-size:12px;margin:0 5px 5px 0;font-weight:500}
+.tag.good{background:#e1f4e8;color:#1d6b3c}.tag.warn{background:#fdeccd;color:#7a4b00}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:6px}
+.gmain{aspect-ratio:4/3;border-radius:12px;background:#eef1f8;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.gmain img{width:100%;height:100%;object-fit:cover}
+.gthumbs{display:flex;gap:8px;margin-top:8px}
+.gthumbs button{width:62px;height:48px;border:2px solid transparent;border-radius:8px;overflow:hidden;padding:0;cursor:pointer;background:#eef1f8}
+.gthumbs button.on{border-color:var(--brand2)}
+.gthumbs img{width:100%;height:100%;object-fit:cover}
+.price{font-size:30px;font-weight:700;color:var(--brand);letter-spacing:-.5px}
+.price s{font-size:15px;color:var(--mut);font-weight:400;margin-left:8px}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0}
+.specs dt{color:var(--mut)}.specs dd{margin:0;font-weight:500}
+.seller{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin:12px 0;cursor:pointer;background:#fafbfe}
+.seller:hover{border-color:var(--brand2)}
+.stars{color:#e0a21a;letter-spacing:1px;white-space:nowrap}
+.stars em{color:var(--mut);font-style:normal;letter-spacing:0;font-size:12.5px;margin-left:4px}
+.phead{display:flex;gap:16px;align-items:center;margin-bottom:10px;padding-right:34px}
+.stats{display:flex;gap:22px;margin:10px 0}.stats b{font-size:22px;display:block;color:var(--brand)}.stats span{color:var(--mut);font-size:12px}
+.sec-h{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);font-weight:600;margin:18px 0 6px}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid var(--line);margin-top:6px;background:#fff}
+.prow:hover{border-color:var(--brand2)}
+.prow .m{min-width:0}.prow .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.prow .m small{color:var(--mut)}
+.prow .a{display:flex;gap:6px;flex:none;align-items:center}
+.rev{padding:10px 0;border-top:1px solid var(--line)}
+.starpick{display:flex;gap:4px}.starpick button{border:0;background:none;font-size:26px;cursor:pointer;color:#cfd5e6;padding:0 2px}.starpick button.on{color:#e0a21a}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
 .sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
-.sw.on{border-color:#1c2030}
-.phead{display:flex;gap:14px;align-items:center;margin-bottom:10px}
-.prow{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;border:1px solid #e1e5f1;margin-top:6px}
-.prow:hover{border-color:#2c52a8}
-.stats{display:flex;gap:18px;margin:8px 0 4px}.stats b{font-size:20px;display:block;color:#1b3580}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#14161b;color:#fff;border-left:4px solid var(--amber);padding:12px 18px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:20;max-width:90vw}
+.sw.on{border-color:var(--text)}
+.drop{border:2px dashed #c5ccdf;border-radius:12px;padding:14px;text-align:center;color:var(--mut);cursor:pointer;background:#fafbfe}
+.drop:hover{border-color:var(--brand2)}
+.thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.thumb{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:#000a;color:#fff;cursor:pointer;line-height:1;font-size:13px}
+.preview{background:#0b0d12;color:#f5f1e6;font:700 13px/1.2 "DejaVu Sans Mono",Menlo,monospace;border-radius:8px;padding:10px 12px;margin-top:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.preview small{color:var(--amber);font-weight:400;font-family:Inter,sans-serif;display:block;margin-bottom:4px;letter-spacing:.5px}
+.rng{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty-s{text-align:center;color:var(--mut);padding:26px 10px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#14161b;color:#fff;border-left:4px solid var(--amber);padding:12px 18px;border-radius:10px;opacity:0;transition:.3s;pointer-events:none;z-index:40;max-width:90vw;box-shadow:0 10px 30px #0006}
 #toast.show{opacity:1;transform:translate(-50%,0)}
+footer{max-width:1180px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);font-size:12.5px}
 @media(max-width:900px){
  .board{grid-template-columns:1fr}.plat{display:none}.rods{padding:0 12%}
- .panel{padding:12px 6px}
+ .panel{padding:12px 6px}.dgrid{grid-template-columns:1fr}
+ .gate .tools{margin-left:0;width:100%}.gate input[type=search]{flex:1;width:auto}
+ .intro h1{font-size:20px}
 }
+@media(max-width:640px){
+ header.top{padding:8px 12px}.brand small{display:none}
+ .back{padding:0;align-items:flex-end}.modal{border-radius:18px 18px 0 0;max-width:none;max-height:92vh;overflow:auto;animation:sheet .22s}
+ @keyframes sheet{from{transform:translateY(40px);opacity:0}}
+ .grid2{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>TECH <span>TERMINAL</span> <small style="font-weight:400;font-size:12px;color:#5a6280">peer-to-peer phones</small></h1>
-  <div class="hr"><div id="me"></div><button class="btn" id="sellBtn">+ Post a phone</button></div>
+  <a class="brand" href="#" aria-label="Tech Terminal home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#1f2227"/><rect x="6" y="7" width="10" height="20" rx="2" fill="#0b0d12"/><rect x="18" y="7" width="10" height="20" rx="2" fill="#0b0d12"/><path d="M6 17h10M18 17h10" stroke="#000" stroke-width="1.5"/><text x="11" y="15.5" font-size="9" font-weight="700" fill="#f5f1e6" text-anchor="middle" font-family="monospace">T</text><text x="23" y="15.5" font-size="9" font-weight="700" fill="#e8a83a" text-anchor="middle" font-family="monospace">T</text></svg>
+    <span><b>TECH <span>TERMINAL</span></b><small>Used phones, peer to peer</small></span>
+  </a>
+  <div class="hr">
+    <span class="pill" id="status"><i></i><span>Connecting…</span></span>
+    <button class="icon-btn" id="favBtn" aria-label="Saved phones">♥ <span id="favN">0</span></button>
+    <button class="icon-btn" id="adminBtn" style="display:none">⚑ Reports <span id="repN">0</span></button>
+    <div id="me"></div>
+    <button class="btn" id="sellBtn">+ Post a phone</button>
+  </div>
 </header>
-<div class="status" id="status">Connecting to the board…</div>
 
-<div class="wrap">
+<main class="wrap">
+  <div class="intro"><div><h1>Next departures</h1><p>The newest phones from sellers near you, live on the board. Tap a row for photos and details.</p></div></div>
   <div class="rods"><i></i><i></i></div>
   <div class="board" id="board">
     <div class="plat"><div class="n">1</div><div class="l">Platform</div><div class="bar"></div></div>
@@ -117,12 +192,17 @@ label{display:block;font-size:12px;font-weight:700;color:#4a5170;margin:10px 0 4
     <div class="panel" id="p1"></div>
     <div class="plat"><div class="n">2</div><div class="l">Platform</div><div class="bar"></div></div>
   </div>
-  <div class="gate"><div class="bar2"><div class="chips" id="gate"></div><input id="q" type="search" placeholder="Search phones…" aria-label="Search phones" style="margin-left:auto"></div><div class="hint" id="hint"></div></div>
+  <div class="gate">
+    <div class="row"><div class="chips" id="gate"></div>
+      <div class="tools"><input id="q" type="search" placeholder="Search phones…  ( / )" aria-label="Search phones"><button class="fbtn" id="fBtn">⚙ Filters</button></div></div>
+    <div class="fchips" id="fchips"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+</main>
+<footer>Tech Terminal is a peer-to-peer board: sellers and buyers deal directly. Meet in busy public places, check the phone (IMEI, activation lock, battery) before paying, and never send money in advance.</footer>
 
-</div>
-
-<div class="back" id="back"><div class="modal" id="modal"></div></div>
-<div id="toast"></div>
+<div class="back" id="back" role="dialog" aria-modal="true"><div class="modal" id="modal" tabindex="-1"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 // ---------- catalog ----------
@@ -159,31 +239,80 @@ function ago(t){const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)r
 function el(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){if(k==='class')e.className=props[k];else if(k.startsWith('on'))e.addEventListener(k.slice(2),props[k]);else e.setAttribute(k,props[k])}for(const c of kids.flat()){if(c==null)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
 
 
-// ---------- state / storage ----------
-let listings=[],loaded=false,seen=false,prevIds=new Set(),store=null,myId='local',mode='connecting';
-let profiles={},profilesReady=false,dbh=null,prompted=false;
-const gate={q:'',pins:[],sp:0,paused:false,pn:[{brand:null,page:0,t0:Date.now(),hold:0},{brand:null,page:0,t0:Date.now()-4000,hold:0}]};
-const CYCLE_MS=8000;
+// ---------- state ----------
+window.DEMO_PROFILES={"demo-mia":{"name":"Mia Santos","city":"Quezon City","contact":"Viber 0900 000 0000 (demo)","bio":"Selling my upgrades \u2013 always tested before listing.","color":"#8e44ad","joined":1794114224937},"demo-jun":{"name":"Jun Reyes","city":"Cebu City","contact":"Viber 0900 000 0001 (demo)","bio":"Gadget flipper. Meet-ups in malls only.","color":"#16a085","joined":1792645424937},"demo-ana":{"name":"Ana Villanueva","city":"Davao City","contact":"Viber 0900 000 0002 (demo)","bio":"Student reseller, honest grading.","color":"#d35400","joined":1791176624937},"demo-rico":{"name":"Rico Dela Cruz","city":"Makati","contact":"Viber 0900 000 0003 (demo)","bio":"Collector of flagships, selling the extras.","color":"#2c52a8","joined":1789707824937},"demo-tess":{"name":"Tess Bautista","city":"Iloilo City","contact":"Viber 0900 000 0004 (demo)","bio":"Family phones I no longer use.","color":"#e84393","joined":1788239024937},"demo-paolo":{"name":"Paolo Garcia","city":"Pasig","contact":"Viber 0900 000 0005 (demo)","bio":"Weekend seller. Box and receipts when I have them.","color":"#27ae60","joined":1786770224937},"demo-bea":{"name":"Bea Lim","city":"Baguio","contact":"Viber 0900 000 0006 (demo)","bio":"Pixel and Samsung fan, battery health always shown.","color":"#c0392b","joined":1785301424937},"demo-dan":{"name":"Dan Ocampo","city":"Cagayan de Oro","contact":"Viber 0900 000 0007 (demo)","bio":"Reliable and quick replies.","color":"#2c3e50","joined":1783832624937}};
+window.DEMO_ROWS=[["Apple","iPhone 17 Pro Max",2025,"512 GB","A",100,92000,"Cosmic Orange","demo-mia",3,1,1],["Apple","iPhone 17 Pro",2025,"256 GB","A",98,78500,"Deep Blue","demo-rico",14,1,0],["Apple","iPhone 16 Pro",2024,"256 GB","A",94,56000,"Natural Titanium","demo-jun",37,1,0],["Apple","iPhone 16",2024,"128 GB","B",91,38500,"Teal","demo-tess",95,1,1],["Apple","iPhone 15 Pro Max",2023,"256 GB","B",89,52000,"Blue Titanium","demo-paolo",180,1,0],["Apple","iPhone 15",2023,"128 GB","B",87,32000,"Pink","demo-bea",420,1,0],["Apple","iPhone 14 Pro",2022,"128 GB","B",85,34500,"Deep Purple","demo-ana",900,1,1],["Apple","iPhone 13",2021,"128 GB","C",82,18900,"Midnight","demo-dan",1700,0,0],["Apple","iPhone 12",2020,"64 GB","C",80,13500,"Blue","demo-mia",3100,0,0],["Apple","iPhone SE (3rd gen)",2022,"64 GB","B",88,11800,"Starlight","demo-jun",5200,1,1],["Samsung","Galaxy S25 Ultra",2025,"512 GB","A",99,68000,"Titanium Silverblue","demo-rico",8,1,0],["Samsung","Galaxy Z Flip7",2025,"256 GB","A",97,47500,"Blue Shadow","demo-mia",22,1,0],["Samsung","Galaxy S25+",2025,"256 GB","A",96,41000,"Navy","demo-ana",55,1,1],["Samsung","Galaxy S24 Ultra",2024,"256 GB","B",92,49500,"Titanium Gray","demo-tess",140,1,0],["Samsung","Galaxy Z Fold6",2024,"512 GB","B",90,62500,"Navy","demo-dan",260,1,0],["Samsung","Galaxy A55",2024,"256 GB","A",95,13800,"Awesome Iceblue","demo-bea",500,1,1],["Samsung","Galaxy S23",2023,"128 GB","B",86,19500,"Phantom Black","demo-paolo",1100,1,0],["Samsung","Galaxy A54",2023,"128 GB","C",83,9200,"Awesome Lime","demo-jun",2600,0,0],["Samsung","Galaxy S22 Ultra",2022,"256 GB","C",81,21000,"Burgundy","demo-rico",4300,0,1],["Google","Pixel 10 Pro XL",2025,"256 GB","A",100,64000,"Obsidian","demo-bea",29,1,0],["Google","Pixel 9 Pro",2024,"256 GB","A",95,42000,"Porcelain","demo-ana",75,1,0],["Google","Pixel 8a",2024,"128 GB","B",90,16500,"Bay","demo-paolo",330,1,1],["Google","Pixel 7",2022,"128 GB","C",84,10500,"Snow","demo-dan",1900,0,0],["Google","Pixel 6a",2022,"128 GB","C",80,7200,"Charcoal","demo-tess",6000,0,0],["Xiaomi","Xiaomi 15 Ultra",2025,"512 GB","A",99,58000,"White","demo-jun",47,1,1],["Xiaomi","POCO F7",2025,"256 GB","A",97,19500,"Cyber Silver","demo-mia",120,1,0],["Xiaomi","Redmi Note 14 Pro+",2025,"256 GB","B",93,15900,"Midnight Black","demo-ana",380,1,0],["Xiaomi","Redmi Note 13",2024,"128 GB","B",88,6800,"Ocean Teal","demo-dan",2100,1,1],["OPPO","Find X8 Pro",2024,"512 GB","A",96,48500,"Space Black","demo-rico",65,1,0],["OPPO","Reno13",2025,"256 GB","A",98,21500,"Ivory White","demo-bea",210,1,0],["OPPO","A79",2023,"128 GB","B",87,6900,"Glowing Green","demo-tess",3300,1,1],["vivo","X200 Pro",2024,"512 GB","A",97,44000,"Cosmos Black","demo-paolo",100,1,0],["vivo","V40",2024,"256 GB","B",91,15500,"Lotus Purple","demo-mia",700,1,0],["vivo","Y28",2024,"128 GB","B",89,5400,"Glitter Aqua","demo-ana",2400,1,1],["realme","GT 6",2024,"256 GB","A",95,24500,"Razor Green","demo-dan",185,1,0],["realme","12 Pro+",2024,"256 GB","B",90,17800,"Submarine Blue","demo-jun",1500,1,0],["realme","C75",2024,"128 GB","B",92,6200,"Lightning Gold","demo-bea",3900,1,1],["Other","Nothing Phone (2)",2023,"256 GB","B",89,17500,"White","demo-paolo",610,1,0]];
+window.DEMO_REVIEWS={"demo-bea":{"demo-mia":{"stars":4,"text":"Smooth deal, phone exactly as described.","ts":1796544854973},"demo-tess":{"stars":5,"text":"Friendly and honest seller.","ts":1796531627137},"demo-paolo":{"stars":5,"text":"","ts":1796376001182}},"demo-dan":{"demo-mia":{"stars":5,"text":"Smooth deal, phone exactly as described.","ts":1796092285142},"demo-jun":{"stars":3,"text":"","ts":1796625988156},"demo-ana":{"stars":4,"text":"Friendly and honest seller.","ts":1796331229838},"demo-rico":{"stars":4,"text":"Friendly and honest seller.","ts":1796221146487},"demo-tess":{"stars":5,"text":"Friendly and honest seller.","ts":1796078598835},"demo-paolo":{"stars":4,"text":"Friendly and honest seller.","ts":1796336883827}},"demo-paolo":{"demo-mia":{"stars":5,"text":"Battery health was accurate. Would buy again.","ts":1796075006691},"demo-ana":{"stars":5,"text":"Quick replies and fair price.","ts":1796580557051}},"demo-rico":{"demo-jun":{"stars":4,"text":"Friendly and honest seller.","ts":1796628720317},"demo-ana":{"stars":4,"text":"","ts":1796194053474}},"demo-ana":{"demo-rico":{"stars":3,"text":"Smooth deal, phone exactly as described.","ts":1796605985840},"demo-paolo":{"stars":5,"text":"Smooth deal, phone exactly as described.","ts":1796083344353},"demo-bea":{"stars":4,"text":"","ts":1796332438386}},"demo-tess":{"demo-rico":{"stars":5,"text":"","ts":1796570930264},"demo-dan":{"stars":5,"text":"Friendly and honest seller.","ts":1796125730654}},"demo-jun":{"demo-rico":{"stars":5,"text":"Met at the mall, everything checked out.","ts":1796499936196},"demo-tess":{"stars":5,"text":"Smooth deal, phone exactly as described.","ts":1796616782763},"demo-bea":{"stars":5,"text":"","ts":1796069793196},"demo-dan":{"stars":5,"text":"Smooth deal, phone exactly as described.","ts":1796234298814}},"demo-mia":{"demo-tess":{"stars":5,"text":"","ts":1796481932046},"demo-bea":{"stars":3,"text":"Friendly and honest seller.","ts":1796478503132},"demo-dan":{"stars":5,"text":"Quick replies and fair price.","ts":1796265874400}}};
+function seedDemo(){const now=Date.now();return DEMO_ROWS.map((r,i)=>({id:'demo-'+(i+1),brand:r[0],model:r[1],year:r[2],storage:r[3],condition:r[4],battery:r[5],price:r[6],color:r[7],sellerId:r[8],seller:(DEMO_PROFILES[r[8]]||{}).name||'Seller',contact:'Viber 0900 000 0000 (demo)',notes:'Demo listing \u2013 not a real phone.',tested:true,unlocked:!!r[10],box:!!r[11],status:'active',createdAt:now-r[9]*60000,demo:true}))}
+
+var DEMO_PROFILES=window.DEMO_PROFILES||{},DEMO_ROWS=window.DEMO_ROWS||null,DEMO_REVIEWS=window.DEMO_REVIEWS||{};
+var listings=[],legacy=[],inv={},loaded=false,seen=false,prevIds=new Set(),store=null,myId='local',mode='connecting',isAdmin=false;
+var profiles={},profilesReady=false,reviews={},hiddenIds=new Set(),reports=[],favs=[],dbh=null,seedMode=false;
+const CYCLE_MS=8000,EXP_MS=30*864e5;
+const F0=()=>({min:'',max:'',conds:[],batt:'',unlocked:false,tested:false,photos:false,storage:'',brand:'',sort:'new'});
+const gate={q:'',pins:[],sp:0,paused:false,f:F0(),pn:[{brand:null,page:0,t0:Date.now(),hold:0},{brand:null,page:0,t0:Date.now()-4000,hold:0}]};
 const COLORS=['#2c52a8','#c0392b','#16a085','#8e44ad','#d35400','#2c3e50','#27ae60','#e84393'];
-const active=()=>listings.filter(l=>l.status!=='sold');
+const live=l=>l.status!=='sold'&&!hiddenIds.has(l.id)&&(l.demo||Date.now()-l.createdAt<EXP_MS);
+const active=()=>listings.filter(live);
+const expired=l=>l.status!=='sold'&&!l.demo&&Date.now()-l.createdAt>=EXP_MS;
 const myProfile=()=>profiles[myId]||null;
 const sellerName=l=>(profiles[l.sellerId]&&profiles[l.sellerId].name)||l.seller||'Seller';
+const sellerCity=l=>l.city||(profiles[l.sellerId]&&profiles[l.sellerId].city)||'';
+const strip=l=>{const c={...l};delete c._src;return c};
+const money=n=>'₱'+Number(n).toLocaleString('en-US');
 function lsGet(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function ratingOf(id){let s=0,n=0;for(const rv in reviews){const r=reviews[rv]&&reviews[rv][id];if(r){s+=r.stars;n++}}return{n,avg:n?s/n:0}}
+function starsEl(id){const r=ratingOf(id),k=Math.round(r.avg);return el('span',{class:'stars',title:r.n?r.avg.toFixed(1)+' out of 5':'No reviews yet'},r.n?'★★★★★'.slice(0,k)+'☆☆☆☆☆'.slice(0,5-k):'☆☆☆☆☆',el('em',{},r.n?r.avg.toFixed(1)+' ('+r.n+')':'No reviews yet'))}
 
+function rebuild(){
+  const fromInv=[];
+  for(const uid in inv){const it=(inv[uid]&&inv[uid].items)||{};for(const k in it)fromInv.push({...it[k],_src:'inv'})}
+  listings=legacy.concat(fromInv);
+}
+
+// ---------- backend (shared db when available, this device otherwise) ----------
 const backend={
+  myItems(){return inv[myId]&&inv[myId].items?{...inv[myId].items}:{}},
   async save(l){
-    if(store==='db'){await dbh.collection('listings').doc(l.id).set(l)}
-    else{listings=listings.filter(x=>x.id!==l.id).concat(l);lsSet('pg-local',listings);renderAll()}
+    if(store==='db'){
+      if(l._src==='legacy'){await dbh.collection('listings').doc(l.id).set(strip(l));return}
+      const items=backend.myItems();items[l.id]=strip(l);
+      await dbh.collection('inventory').doc(myId).set({items});
+    }else{listings=listings.filter(x=>x.id!==l.id).concat(strip(l));lsSet('pg-local',listings);renderAll()}
   },
-  async remove(id){
-    if(store==='db'){await dbh.collection('listings').doc(id).delete()}
-    else{listings=listings.filter(x=>x.id!==id);lsSet('pg-local',listings);renderAll()}
+  async remove(l){
+    if(store==='db'){
+      if(l._src==='legacy')await dbh.collection('listings').doc(l.id).delete();
+      else{const items=backend.myItems();delete items[l.id];await dbh.collection('inventory').doc(myId).set({items})}
+      if(l.np)try{await dbh.collection('photos').doc(l.id).delete()}catch(e){}
+    }else{listings=listings.filter(x=>x.id!==l.id);lsSet('pg-local',listings);renderAll()}
+  },
+  async setPhotos(id,arr){
+    if(store==='db'){if(arr.length)await dbh.collection('photos').doc(id).set({sellerId:myId,imgs:arr});else try{await dbh.collection('photos').doc(id).delete()}catch(e){}}
+    else{const m=lsGet('pg-photos',{});if(arr.length)m[id]=arr;else delete m[id];lsSet('pg-photos',m)}
+  },
+  async getPhotos(id){
+    if(store==='db'){const s=await dbh.collection('photos').doc(id).get();return s.exists?(s.data().imgs||[]):[]}
+    return lsGet('pg-photos',{})[id]||[];
   },
   async saveProfile(p){
-    if(store==='db'){await dbh.collection('profiles').doc(myId).set(p)}
+    if(store==='db')await dbh.collection('profiles').doc(myId).set(p);
     else{profiles[myId]=p;lsSet('pg-profile',p);updateMe();renderAll()}
-  }
+  },
+  async saveReview(sid,r){
+    const mine={...(reviews[myId]||{}),[sid]:r};
+    if(store==='db')await dbh.collection('reviews').doc(myId).set(mine);
+    else{reviews[myId]=mine;lsSet('pg-reviews',Object.fromEntries(Object.entries(reviews).filter(([k])=>k===myId)))}
+  },
+  async report(l,reason,detail){
+    const rep={id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),listingId:l.id,model:l.model,sellerId:l.sellerId,reason,detail:(detail||'').slice(0,300),by:myId,ts:Date.now()};
+    if(store==='db')await dbh.collection('reports').doc(rep.id).set(rep);
+    else{const a=lsGet('pg-reports',[]);a.push(rep);lsSet('pg-reports',a)}
+  },
+  async hide(id,reason){if(store==='db')await dbh.collection('hidden').doc(id).set({reason,ts:Date.now()});else{hiddenIds.add(id);renderAll()}},
+  async clearReport(id){if(store==='db')await dbh.collection('reports').doc(id).delete()},
+  async saveFavs(a){if(store==='db')await dbh.collection('data/users/'+myId).doc('favs').set({ids:a});else lsSet('pg-favs',a)}
 };
 
 async function init(){
@@ -193,36 +322,35 @@ async function init(){
     const user=await claude.use('user');
     const db=await claude.use('db');
     if(!db){clearTimeout(timer);return fallback('Not signed in')}
-    if(user)myId=await user.id();
+    if(user){myId=await user.id();try{isAdmin=!!(await user.canEdit())}catch(e){}}
     dbh=db;store='db';
-    db.collection('profiles').onSnapshot(s=>{
-      profiles={};s.docs.forEach(d=>profiles[d.id]=d.data());
-      profilesReady=true;updateMe();renderBoard();
-    },()=>{});
-    db.collection('listings').onSnapshot(snap=>{
-      clearTimeout(timer);
-      listings=snap.docs.map(d=>d.data());
-      loaded=true;mode='live';renderAll();
-    },()=>{clearTimeout(timer);fallback('Board connection error')});
+    const ok={l:false,i:false};
+    const after=()=>{if(ok.l&&ok.i){clearTimeout(timer);loaded=true;mode='live';rebuild();renderAll();setStatus()}else if(loaded){rebuild();renderAll()}};
+    db.collection('listings').onSnapshot(s=>{legacy=s.docs.map(d=>({...d.data(),_src:'legacy'}));ok.l=true;after()},()=>{ok.l=true;after()});
+    db.collection('inventory').onSnapshot(s=>{inv={};s.docs.forEach(d=>inv[d.id]=d.data());ok.i=true;after()},()=>{ok.i=true;after()});
+    db.collection('profiles').onSnapshot(s=>{profiles={};s.docs.forEach(d=>profiles[d.id]=d.data());profilesReady=true;updateMe();renderBoard();refreshModal()},()=>{profilesReady=true});
+    db.collection('reviews').onSnapshot(s=>{reviews={};s.docs.forEach(d=>reviews[d.id]=d.data());refreshModal()},()=>{});
+    db.collection('hidden').onSnapshot(s=>{hiddenIds=new Set(s.docs.map(d=>d.id));renderBoard()},()=>{});
+    db.collection('data/users/'+myId).doc('favs').onSnapshot(s=>{favs=s.exists?(s.data().ids||[]):[];updateFavBadge()},()=>{});
+    if(isAdmin){document.getElementById('adminBtn').style.display='';db.collection('reports').onSnapshot(s=>{reports=s.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts);document.getElementById('repN').textContent=reports.length;refreshModal()},()=>{})}
   }catch(e){clearTimeout(timer);fallback('Shared board unavailable')}
 }
-
-// ---- static demo seed (GitHub Pages copy only) ----
-var DEMO_PROFILES={"demo-mia":{"name":"Mia Santos","city":"Quezon City","contact":"Viber 0900 000 0000 (demo)","bio":"Selling my upgrades \u2013 always tested before listing.","color":"#8e44ad"},"demo-jun":{"name":"Jun Reyes","city":"Cebu City","contact":"Viber 0900 000 0001 (demo)","bio":"Gadget flipper. Meet-ups in malls only.","color":"#16a085"},"demo-ana":{"name":"Ana Villanueva","city":"Davao City","contact":"Viber 0900 000 0002 (demo)","bio":"Student reseller, honest grading.","color":"#d35400"},"demo-rico":{"name":"Rico Dela Cruz","city":"Makati","contact":"Viber 0900 000 0003 (demo)","bio":"Collector of flagships, selling the extras.","color":"#2c52a8"},"demo-tess":{"name":"Tess Bautista","city":"Iloilo City","contact":"Viber 0900 000 0004 (demo)","bio":"Family phones I no longer use.","color":"#e84393"},"demo-paolo":{"name":"Paolo Garcia","city":"Pasig","contact":"Viber 0900 000 0005 (demo)","bio":"Weekend seller. Box and receipts when I have them.","color":"#27ae60"},"demo-bea":{"name":"Bea Lim","city":"Baguio","contact":"Viber 0900 000 0006 (demo)","bio":"Pixel and Samsung fan, battery health always shown.","color":"#c0392b"},"demo-dan":{"name":"Dan Ocampo","city":"Cagayan de Oro","contact":"Viber 0900 000 0007 (demo)","bio":"Reliable and quick replies.","color":"#2c3e50"}};
-var DEMO_ROWS=[["Apple","iPhone 17 Pro Max",2025,"512 GB","A",100,92000,"Cosmic Orange","demo-mia",3,1,1],["Apple","iPhone 17 Pro",2025,"256 GB","A",98,78500,"Deep Blue","demo-rico",14,1,0],["Apple","iPhone 16 Pro",2024,"256 GB","A",94,56000,"Natural Titanium","demo-jun",37,1,0],["Apple","iPhone 16",2024,"128 GB","B",91,38500,"Teal","demo-tess",95,1,1],["Apple","iPhone 15 Pro Max",2023,"256 GB","B",89,52000,"Blue Titanium","demo-paolo",180,1,0],["Apple","iPhone 15",2023,"128 GB","B",87,32000,"Pink","demo-bea",420,1,0],["Apple","iPhone 14 Pro",2022,"128 GB","B",85,34500,"Deep Purple","demo-ana",900,1,1],["Apple","iPhone 13",2021,"128 GB","C",82,18900,"Midnight","demo-dan",1700,0,0],["Apple","iPhone 12",2020,"64 GB","C",80,13500,"Blue","demo-mia",3100,0,0],["Apple","iPhone SE (3rd gen)",2022,"64 GB","B",88,11800,"Starlight","demo-jun",5200,1,1],["Samsung","Galaxy S25 Ultra",2025,"512 GB","A",99,68000,"Titanium Silverblue","demo-rico",8,1,0],["Samsung","Galaxy Z Flip7",2025,"256 GB","A",97,47500,"Blue Shadow","demo-mia",22,1,0],["Samsung","Galaxy S25+",2025,"256 GB","A",96,41000,"Navy","demo-ana",55,1,1],["Samsung","Galaxy S24 Ultra",2024,"256 GB","B",92,49500,"Titanium Gray","demo-tess",140,1,0],["Samsung","Galaxy Z Fold6",2024,"512 GB","B",90,62500,"Navy","demo-dan",260,1,0],["Samsung","Galaxy A55",2024,"256 GB","A",95,13800,"Awesome Iceblue","demo-bea",500,1,1],["Samsung","Galaxy S23",2023,"128 GB","B",86,19500,"Phantom Black","demo-paolo",1100,1,0],["Samsung","Galaxy A54",2023,"128 GB","C",83,9200,"Awesome Lime","demo-jun",2600,0,0],["Samsung","Galaxy S22 Ultra",2022,"256 GB","C",81,21000,"Burgundy","demo-rico",4300,0,1],["Google","Pixel 10 Pro XL",2025,"256 GB","A",100,64000,"Obsidian","demo-bea",29,1,0],["Google","Pixel 9 Pro",2024,"256 GB","A",95,42000,"Porcelain","demo-ana",75,1,0],["Google","Pixel 8a",2024,"128 GB","B",90,16500,"Bay","demo-paolo",330,1,1],["Google","Pixel 7",2022,"128 GB","C",84,10500,"Snow","demo-dan",1900,0,0],["Google","Pixel 6a",2022,"128 GB","C",80,7200,"Charcoal","demo-tess",6000,0,0],["Xiaomi","Xiaomi 15 Ultra",2025,"512 GB","A",99,58000,"White","demo-jun",47,1,1],["Xiaomi","POCO F7",2025,"256 GB","A",97,19500,"Cyber Silver","demo-mia",120,1,0],["Xiaomi","Redmi Note 14 Pro+",2025,"256 GB","B",93,15900,"Midnight Black","demo-ana",380,1,0],["Xiaomi","Redmi Note 13",2024,"128 GB","B",88,6800,"Ocean Teal","demo-dan",2100,1,1],["OPPO","Find X8 Pro",2024,"512 GB","A",96,48500,"Space Black","demo-rico",65,1,0],["OPPO","Reno13",2025,"256 GB","A",98,21500,"Ivory White","demo-bea",210,1,0],["OPPO","A79",2023,"128 GB","B",87,6900,"Glowing Green","demo-tess",3300,1,1],["vivo","X200 Pro",2024,"512 GB","A",97,44000,"Cosmos Black","demo-paolo",100,1,0],["vivo","V40",2024,"256 GB","B",91,15500,"Lotus Purple","demo-mia",700,1,0],["vivo","Y28",2024,"128 GB","B",89,5400,"Glitter Aqua","demo-ana",2400,1,1],["realme","GT 6",2024,"256 GB","A",95,24500,"Razor Green","demo-dan",185,1,0],["realme","12 Pro+",2024,"256 GB","B",90,17800,"Submarine Blue","demo-jun",1500,1,0],["realme","C75",2024,"128 GB","B",92,6200,"Lightning Gold","demo-bea",3900,1,1],["Other","Nothing Phone (2)",2023,"256 GB","B",89,17500,"White","demo-paolo",610,1,0]];
-function seedDemo(){const now=Date.now();return DEMO_ROWS.map((r,i)=>({id:'demo-'+(i+1),brand:r[0],model:r[1],year:r[2],storage:r[3],condition:r[4],battery:r[5],price:r[6],color:r[7],sellerId:r[8],seller:(DEMO_PROFILES[r[8]]||{}).name||'Seller',contact:'Viber 0900 000 0000 (demo)',notes:'Demo listing \u2013 not a real phone.',tested:true,unlocked:!!r[10],box:!!r[11],status:'active',createdAt:now-r[9]*60000,demo:true}))}
 function fallback(msg){
   if(store==='db'&&loaded)return;
-  store='local';mode='local';
-  listings=lsGet('pg-local',null);if(!listings){listings=seedDemo();lsSet('pg-local',listings)}loaded=true;
+  store='local';mode='local';seedMode=!!DEMO_ROWS;
+  listings=lsGet('pg-local',null);
+  if(!listings){listings=DEMO_ROWS?seedDemo():[];lsSet('pg-local',listings)}
+  loaded=true;
   myId=lsGet('pg-me',null)||(()=>{const i='u'+Math.random().toString(36).slice(2);lsSet('pg-me',i);return i})();
   const p=lsGet('pg-profile',null);profiles=Object.assign({},DEMO_PROFILES,p?{[myId]:p}:{});profilesReady=true;
-  setStatus(msg);updateMe();renderAll();
+  reviews=Object.assign({},DEMO_REVIEWS,lsGet('pg-reviews',{}));
+  favs=lsGet('pg-favs',[]);
+  setStatus(msg);updateMe();updateFavBadge();renderAll();
 }
 function setStatus(msg){
-  const s=document.getElementById('status');s.textContent='';
-  if(mode==='live')s.append(el('span',{class:'dot'},'● Live'),' – new phones appear on the board the moment they’re posted. '+active().length+' listed.');
-  else if(mode==='local')s.append(el('b',{},'Static demo – '),'sample listings are preloaded; anything you post or any profile you make stays in this browser only.');
+  const s=document.getElementById('status');s.className='pill '+(mode==='live'?'live':'demo');s.textContent='';
+  s.append(el('i'),mode==='live'?'Live · '+active().length+' phones':(seedMode?'Static demo':'Offline demo'));
+  s.title=mode==='live'?'New phones appear on the board the moment they’re posted.':'Sample listings are preloaded; anything you post stays in this browser only.';
 }
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),4500)}
 function avatar(p,size){const name=(p&&p.name)||'?';return el('span',{class:'avatar',style:'width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.45)+'px;background:'+((p&&p.color)||'#7a839c')},name.trim().charAt(0).toUpperCase())}
@@ -230,62 +358,13 @@ function updateMe(){
   const m=document.getElementById('me');m.textContent='';
   const p=myProfile();
   if(p)m.append(el('button',{class:'who',onclick:()=>openProfile(myId),title:'Your profile'},avatar(p,30),p.name));
-  else m.append(el('button',{class:'btn ghost',onclick:()=>guardProfile(()=>{})},'Sign up'));
+  else m.append(el('button',{class:'btn ghost sm',onclick:()=>guardProfile(()=>{})},'Sign up'));
 }
+function updateFavBadge(){document.getElementById('favN').textContent=favs.length}
 function ready(){if(!store||(store==='db'&&!profilesReady)){toast('Still connecting – try again in a moment.');return false}return true}
-function guardProfile(next){
-  if(!ready())return;
-  if(!myProfile())openProfileForm(true,next);else next();
-}
+function guardProfile(next){if(!ready())return;if(!myProfile())openProfileForm(true,next);else next()}
+function toggleFav(id){const i=favs.indexOf(id);if(i>=0)favs.splice(i,1);else favs.push(id);updateFavBadge();backend.saveFavs(favs.slice())}
 
-// ---------- the gate sign ----------
-function cycleBrands(){const b=BRANDS.filter(x=>active().some(l=>l.brand===x));return b.length?b:['Apple','Samsung']}
-const rowsOf=b=>active().filter(l=>l.brand===b).sort((a,c)=>c.createdAt-a.createdAt);
-function searchMatches(){const q=gate.q.toLowerCase();return active().filter(l=>(l.brand+' '+l.model+' '+l.storage+' '+l.year).toLowerCase().includes(q)).sort((a,c)=>c.createdAt-a.createdAt)}
-function single(){return !gate.q&&!gate.pins.length&&cycleBrands().length===1}
-function nPages(i){const n=rowsOf(gate.pn[i].brand).length;return Math.max(1,Math.ceil(n/(single()?12:6)))}
-function nextBrand(i){
-  const order=cycleBrands(),other=gate.pn[1-i].brand,cur=gate.pn[i].brand,start=order.indexOf(cur);
-  for(let k=1;k<=order.length;k++){const b=order[(start+k)%order.length];if(b!==other)return b}
-  return cur;
-}
-function syncPanels(){
-  const order=cycleBrands(),now=Date.now();
-  [0,1].forEach(i=>{
-    const P=gate.pn[i],pin=gate.pins[i],other=gate.pn[1-i],otherPin=gate.pins[1-i];
-    if(pin){if(P.brand!==pin){P.brand=pin;P.page=0;P.t0=now}return}
-    const bad=!P.brand||!order.includes(P.brand)||(order.length>1&&(P.brand===other.brand||P.brand===otherPin));
-    if(bad){const cand=order.filter(b=>b!==other.brand&&b!==otherPin);P.brand=cand[0]||order[0];P.page=0;P.t0=now}
-  });
-}
-function boardView(){
-  syncPanels();
-  if(gate.q){
-    const m=searchMatches(),n=Math.max(1,Math.ceil(m.length/12)),pg=gate.sp%n,sl=m.slice(pg*12,pg*12+12),h=Math.min(6,Math.ceil(sl.length/2));
-    const mk=(rows,right)=>({search:true,brand:'Search',rows,right,first:sl[0],pg:pg+1,pages:n,total:m.length});
-    return[mk(sl.slice(0,h),false),mk(sl.slice(h),true)];
-  }
-  const sg=single();
-  return[0,1].map(i=>{
-    const P=gate.pn[i],all=rowsOf(P.brand),pages=nPages(i),pg=(sg?gate.pn[0].page:P.page)%pages,base=sg?pg*12+(i?6:0):pg*6;
-    return{brand:P.brand,rows:all.slice(base,base+6),first:all[0],pg:pg+1,pages,total:all.length,right:sg&&i===1,pinned:!!gate.pins[i]};
-  });
-}
-function announce(ids){
-  const l=listings.filter(x=>ids.includes(x.id)&&x.status!=='sold').sort((a,b)=>b.createdAt-a.createdAt)[0];
-  if(!l)return;
-  toast('NEW · '+l.brand+' '+l.model+' '+l.storage+' – '+php(l.price));
-  if(gate.q)return;
-  syncPanels();
-  let i=gate.pn.findIndex(p=>p.brand===l.brand);
-  if(i<0){
-    const free=[0,1].filter(k=>!gate.pins[k]);
-    if(!free.length)return;
-    i=free.sort((a,b)=>gate.pn[a].t0-gate.pn[b].t0)[0];
-    gate.pn[i].brand=l.brand;
-  }
-  gate.pn[i].page=0;gate.pn[i].t0=Date.now();gate.pn[i].hold=Date.now()+12000;
-}
 var ALPHA='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 var REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var W=[4,18,5,7],B={panels:[]};
@@ -324,6 +403,69 @@ function buildBoard(){
     B.panels.push({title,clock,rows,foot,bar});
   }
 }
+// ---------- the sign ----------
+function cycleBrands(){const b=BRANDS.filter(x=>active().some(l=>l.brand===x));return b.length?b:['Apple','Samsung']}
+const rowsOf=b=>active().filter(l=>l.brand===b).sort((a,c)=>c.createdAt-a.createdAt);
+function passes(l){
+  const f=gate.f,q=gate.q.toLowerCase();
+  if(q&&!(l.brand+' '+l.model+' '+l.storage+' '+l.year+' '+(l.color||'')).toLowerCase().includes(q))return false;
+  if(f.brand&&l.brand!==f.brand)return false;
+  if(f.min&&l.price<+f.min)return false;if(f.max&&l.price>+f.max)return false;
+  if(f.conds.length&&!f.conds.includes(l.condition))return false;
+  if(f.batt&&!(l.battery>=+f.batt))return false;
+  if(f.unlocked&&!l.unlocked)return false;if(f.tested&&!l.tested)return false;if(f.photos&&!(l.np>0))return false;
+  if(f.storage&&l.storage!==f.storage)return false;
+  return true;
+}
+function filtersActive(){const f=gate.f;return[f.brand,f.min,f.max,f.conds.length,f.batt,f.unlocked,f.tested,f.photos,f.storage].filter(Boolean).length}
+const searchMode=()=>!!gate.q||filtersActive()>0;
+function matches(){const s=gate.f.sort;return active().filter(passes).sort((a,b)=>s==='low'?a.price-b.price:s==='high'?b.price-a.price:b.createdAt-a.createdAt)}
+function single(){return !searchMode()&&!gate.pins.length&&cycleBrands().length===1}
+function nPages(i){const n=rowsOf(gate.pn[i].brand).length;return Math.max(1,Math.ceil(n/(single()?12:6)))}
+function nextBrand(i){
+  const order=cycleBrands(),other=gate.pn[1-i].brand,cur=gate.pn[i].brand,start=order.indexOf(cur);
+  for(let k=1;k<=order.length;k++){const b=order[(start+k)%order.length];if(b!==other)return b}
+  return cur;
+}
+function syncPanels(){
+  const order=cycleBrands(),now=Date.now();
+  [0,1].forEach(i=>{
+    const P=gate.pn[i],pin=gate.pins[i],other=gate.pn[1-i],otherPin=gate.pins[1-i];
+    if(pin){if(P.brand!==pin){P.brand=pin;P.page=0;P.t0=now}return}
+    const bad=!P.brand||!order.includes(P.brand)||(order.length>1&&(P.brand===other.brand||P.brand===otherPin));
+    if(bad){const cand=order.filter(b=>b!==other.brand&&b!==otherPin);P.brand=cand[0]||order[0];P.page=0;P.t0=now}
+  });
+}
+function boardView(){
+  if(!loaded){const mk=()=>({brand:'Loading…',rows:[],pg:1,pages:1,total:0,right:true,loading:true});return[mk(),mk()]}
+  syncPanels();
+  if(searchMode()){
+    const m=matches(),n=Math.max(1,Math.ceil(m.length/12)),pg=gate.sp%n,sl=m.slice(pg*12,pg*12+12),h=Math.min(6,Math.ceil(sl.length/2));
+    const title=gate.q?'Search: '+gate.q:'Filtered';
+    const mk=(rows,right)=>({search:true,brand:title,rows,right,first:sl[0],pg:pg+1,pages:n,total:m.length});
+    return[mk(sl.slice(0,h),false),mk(sl.slice(h),true)];
+  }
+  const sg=single();
+  return[0,1].map(i=>{
+    const P=gate.pn[i],all=rowsOf(P.brand),pages=nPages(i),pg=(sg?gate.pn[0].page:P.page)%pages,base=sg?pg*12+(i?6:0):pg*6;
+    return{brand:P.brand,rows:all.slice(base,base+6),first:all[0],pg:pg+1,pages,total:all.length,right:sg&&i===1,pinned:!!gate.pins[i]};
+  });
+}
+function announce(ids){
+  const l=listings.filter(x=>ids.includes(x.id)&&live(x)).sort((a,b)=>b.createdAt-a.createdAt)[0];
+  if(!l)return;
+  toast('NEW · '+l.brand+' '+l.model+' '+l.storage+' – '+money(l.price));
+  if(searchMode())return;
+  syncPanels();
+  let i=gate.pn.findIndex(p=>p.brand===l.brand);
+  if(i<0){
+    const free=[0,1].filter(k=>!gate.pins[k]);
+    if(!free.length)return;
+    i=free.sort((a,b)=>gate.pn[a].t0-gate.pn[b].t0)[0];
+    gate.pn[i].brand=l.brand;
+  }
+  gate.pn[i].page=0;gate.pn[i].t0=Date.now();gate.pn[i].hold=Date.now()+12000;
+}
 function renderBoard(){
   if(!B.panels.length)buildBoard();
   const fresh=new Set(),cur=new Set(listings.map(l=>l.id));
@@ -333,56 +475,73 @@ function renderBoard(){
   if(fresh.size)announce([...fresh]);
   boardView().forEach((pn,i)=>{
     const P=B.panels[i];
-    setGroup(P.title,pn.search?'Search: '+gate.q:pn.brand,0);
+    setGroup(P.title,pn.brand,0);
     setGroup(P.clock,hhmm(pn.first?new Date(pn.first.createdAt):new Date()),0,true);
     for(let k=0;k<6;k++){
       const l=pn.rows[k],r=P.rows[k],d=120+k*70;
       r._id=l?l.id:null;r.classList.toggle('empty',!l);
       if(l){
-        r.title='Grade '+l.condition+' · tap for details';
+        r.title='Grade '+l.condition+' · tap for details';r.tabIndex=0;r.setAttribute('role','button');
+        r.setAttribute('aria-label',l.brand+' '+l.model+' '+l.storage+', '+money(l.price));
         setGroup(r._g[0],l.year,d);setGroup(r._g[1],l.model,d);setGroup(r._g[2],l.storage.replace(/\s/g,''),d);
         setGroup(r._g[3],Number(l.price).toLocaleString('en-US'),d,true);
       }else{
-        r.removeAttribute('title');
-        const msg=k===0&&!pn.right&&!pn.rows.length?(pn.search?'No matches':'No phones yet'):'';
+        r.removeAttribute('title');r.removeAttribute('tabindex');r.removeAttribute('role');r.removeAttribute('aria-label');
+        const msg=k===0&&!pn.right&&!pn.loading&&!pn.rows.length?(pn.search?'No matches':'No phones yet'):'';
         setGroup(r._g[0],'',d);setGroup(r._g[1],msg,d);setGroup(r._g[2],'',d);setGroup(r._g[3],'',d,true);
       }
     }
-    P.foot.textContent=(pn.search?pn.total+' match'+(pn.total===1?'':'es'):pn.total+' listed')+(pn.pages>1?' · page '+pn.pg+' of '+pn.pages:'')+(pn.pinned?' · held':'');
+    P.foot.textContent=pn.loading?'':(pn.search?pn.total+' match'+(pn.total===1?'':'es'):pn.total+' listed')+(pn.pages>1?' · page '+pn.pg+' of '+pn.pages:'')+(pn.pinned?' · held':'');
   });
   renderGate();
 }
+function clearSearch(){gate.q='';gate.sp=0;gate.f=F0();document.getElementById('q').value=''}
+function filterLabels(){
+  const f=gate.f,out=[],rm=(fn)=>fn;
+  if(f.brand)out.push([f.brand,()=>f.brand='']);
+  if(f.min||f.max)out.push([(f.min?money(f.min):'Any')+' – '+(f.max?money(f.max):'Any'),()=>{f.min='';f.max=''}]);
+  if(f.conds.length)out.push(['Grade '+f.conds.join('/'),()=>f.conds=[]]);
+  if(f.batt)out.push(['Battery ≥ '+f.batt+'%',()=>f.batt='']);
+  if(f.storage)out.push([f.storage,()=>f.storage='']);
+  if(f.unlocked)out.push(['Unlocked',()=>f.unlocked=false]);
+  if(f.tested)out.push(['Tested',()=>f.tested=false]);
+  if(f.photos)out.push(['With photos',()=>f.photos=false]);
+  return out;
+}
 function renderGate(){
   const g=document.getElementById('gate');g.textContent='';
-  const shown=gate.q?[]:gate.pn.map(p=>p.brand);
-  const clearQ=()=>{gate.q='';gate.sp=0;document.getElementById('q').value=''};
-  g.append(el('button',{class:'chip'+(gate.pins.length||gate.q?'':' on'),onclick:()=>{gate.pins=[];clearQ();renderBoard()}},'⟳ Auto'));
+  const shown=searchMode()?[]:gate.pn.map(p=>p.brand);
+  g.append(el('button',{class:'chip'+(gate.pins.length||searchMode()?'':' on'),onclick:()=>{gate.pins=[];clearSearch();renderBoard()}},'⟳ Auto'));
   BRANDS.forEach(b=>{
     const n=active().filter(l=>l.brand===b).length,pinned=gate.pins.indexOf(b);
     g.append(el('button',{class:'chip'+(pinned>=0?' on':(shown.includes(b)?' live':'')),title:pinned>=0?'Held on Platform '+(pinned+1)+' – tap to release':'Hold this brand on the board',onclick:()=>{
-      clearQ();
+      clearSearch();
       if(pinned>=0)gate.pins.splice(pinned,1);else{gate.pins.push(b);if(gate.pins.length>2)gate.pins.shift()}
       renderBoard();
     }},b,el('small',{},String(n))));
   });
-  document.getElementById('hint').textContent=gate.q?'Searching all brands – clear the search or tap Auto to go back to cycling.':gate.pins.length?'Holding '+gate.pins.join(' & ')+' – paging through all their posts. Tap a brand again or Auto to release.':'Each platform pages through all of one brand\u2019s posts before handing off to the next. Tap a brand to hold it (up to two); hover the board to pause.';
+  const n=filtersActive(),fb=document.getElementById('fBtn');
+  fb.textContent='';fb.append('⚙ Filters');if(n)fb.append(el('b',{},String(n)));fb.className='fbtn'+(n?' on':'');
+  const fc=document.getElementById('fchips');fc.textContent='';
+  filterLabels().forEach(([t,fn])=>fc.append(el('button',{class:'fchip',title:'Remove filter',onclick:()=>{fn();gate.sp=0;renderBoard()}},t)));
+  document.getElementById('hint').textContent=searchMode()?'Showing matches from every brand – clear the search and filters or tap Auto to go back to cycling.':gate.pins.length?'Holding '+gate.pins.join(' & ')+' – paging through all their posts. Tap a brand again or Auto to release.':'Each platform pages through all of one brand’s posts before handing off to the next. Tap a brand to hold it (up to two); hover the board to pause.';
 }
 function tick(){
-  if(!B.panels.length)return;
+  if(!B.panels.length||!loaded)return;
   const now=Date.now();syncPanels();
-  const shared=gate.q||single();let changed=false;
+  const shared=searchMode()||single();let changed=false;
   [0,1].forEach(i=>{
     const P=gate.pn[i],bar=B.panels[i].bar;
     if(shared&&i===1){bar.style.width=B.panels[0].bar.style.width;return}
     let pages,can;
-    if(gate.q){pages=Math.max(1,Math.ceil(searchMatches().length/12));can=pages>1}
+    if(searchMode()){pages=Math.max(1,Math.ceil(matches().length/12));can=pages>1}
     else{pages=nPages(i);can=pages>1||(!shared&&!gate.pins[i]&&nextBrand(i)!==P.brand)}
     if(!can){P.t0=now;bar.style.width='0';return}
-    if(gate.paused||now<P.hold)P.t0+=100;
+    if(gate.paused||now<P.hold||back.classList.contains('show'))P.t0+=100;
     const f=(now-P.t0)/CYCLE_MS;
     if(f>=1){
       P.t0=now;changed=true;bar.style.width='0';
-      if(gate.q)gate.sp=(gate.sp+1)%pages;
+      if(searchMode())gate.sp=(gate.sp+1)%pages;
       else if(shared)P.page=(P.page+1)%pages;
       else if(P.page+1<pages)P.page++;
       else if(gate.pins[i])P.page=0;
@@ -391,146 +550,288 @@ function tick(){
   });
   if(changed)renderBoard();
 }
-setInterval(tick,100);
-document.getElementById('q').addEventListener('input',e=>{gate.q=e.target.value.trim();gate.sp=0;renderBoard()});
-const boardEl=document.getElementById('board');
-boardEl.addEventListener('mouseenter',()=>gate.paused=true);
-boardEl.addEventListener('mouseleave',()=>gate.paused=false);
-
 function renderAll(){renderBoard();if(loaded)setStatus()}
-
-// ---------- modals ----------
+// ---------- modal plumbing ----------
 const back=document.getElementById('back'),modal=document.getElementById('modal');
-function open_(...kids){modal.textContent='';modal.append(...kids);back.classList.add('show')}
-function close_(){back.classList.remove('show')}
+let lastFocus=null,curLive=null;const photoCache={};
+function show(kids,opts){
+  opts=opts||{};
+  const keep=opts.silent&&back.classList.contains('show');
+  if(!keep)lastFocus=document.activeElement;
+  const sy=modal.scrollTop;
+  modal.textContent='';modal.className='modal'+(opts.wide?' wide':'');
+  modal.append(el('button',{class:'mx','aria-label':'Close',onclick:close_},'×'),...kids.flat(2).filter(Boolean));
+  back.classList.add('show');curLive=opts.live||null;
+  if(keep)modal.scrollTop=sy;else{modal.scrollTop=0;back.scrollTop=0;modal.focus({preventScroll:true})}
+}
+function close_(){back.classList.remove('show');curLive=null;if(lastFocus&&lastFocus.focus&&document.contains(lastFocus))lastFocus.focus({preventScroll:true})}
+function refreshModal(){if(curLive&&back.classList.contains('show'))curLive()}
 back.addEventListener('mousedown',e=>{if(e.target===back)close_()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close_()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&back.classList.contains('show'))close_();
+  if(e.key==='/'&&!back.classList.contains('show')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();document.getElementById('q').focus()}
+  if((e.key==='Enter'||e.key===' ')&&document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('r')){e.preventDefault();document.activeElement.click()}
+});
+function confirmBtn(label,cls,fn){
+  const b=el('button',{class:'btn sm '+cls},label);let armed=false,t;
+  b.onclick=async()=>{if(!armed){armed=true;b.textContent='Tap again to confirm';t=setTimeout(()=>{armed=false;b.textContent=label},3000);return}clearTimeout(t);b.disabled=true;await fn()};
+  return b;
+}
+const phoneArt=()=>{const d=el('div',{style:'color:#b4bdd6;text-align:center'});d.innerHTML='<svg width="84" height="120" viewBox="0 0 84 120" fill="none" stroke="currentColor" stroke-width="3"><rect x="10" y="4" width="64" height="112" rx="12"/><circle cx="42" cy="104" r="4"/><rect x="32" y="12" width="20" height="4" rx="2" fill="currentColor"/></svg><div style="font-size:12px;margin-top:6px">No photos yet</div>';return d};
 
-function openDetail(id){
-  const l=listings.find(x=>x.id===id);if(!l)return;
-  const mine=l.sellerId===myId;
-  const contact=el('span',{},'••••••••');
-  const kv=[['Year',l.year],['Storage',l.storage],['Condition',CONDS[l.condition]||l.condition],['Battery health',l.battery?l.battery+'%':'Not given'],['Colour',l.color||'—'],
-    ['Checks',[l.tested&&'Fully tested',l.unlocked&&'Unlocked',l.box&&'Box & accessories'].filter(Boolean).join(', ')||'None claimed'],
-    ['Seller',el('button',{class:'linkbtn',onclick:()=>openProfile(l.sellerId)},sellerName(l))],['Posted',ago(l.createdAt)]];
-  open_(el('h2',{},l.brand+' '+l.model),el('div',{class:'big'},php(l.price),l.demo?el('span',{class:'tag',style:'margin-left:10px;vertical-align:middle'},'Demo listing'):null),
-    el('div',{class:'kv'},kv.flatMap(([k,v])=>[el('div',{},k),el('div',{},v&&v.nodeType?v:String(v))])),
-    l.notes?el('div',{style:'margin:8px 0;white-space:pre-wrap'},l.notes):null,
-    el('div',{class:'kv'},el('div',{},'Contact'),el('div',{},contact,' ',el('button',{class:'chip',onclick:e=>{contact.textContent=l.contact;e.target.remove()}},'Show'))),
-    el('div',{class:'note'},'Meet in a busy public place, check the phone (IMEI, Find My / Google lock, battery) before paying, and never send money in advance.'),
-    el('div',{class:'acts'},
-      mine?el('button',{class:'btn ghost',onclick:async()=>{await backend.save({...l,status:'sold'});close_()}},'Mark sold'):null,
-      mine?el('button',{class:'btn danger',onclick:async()=>{await backend.remove(l.id);close_()}},'Remove'):null,
-      el('button',{class:'btn',onclick:close_},'Close')));
+// ---------- listing detail ----------
+function openDetail(id,silent){
+  const l=listings.find(x=>x.id===id);if(!l){if(silent)close_();return}
+  const mine=l.sellerId===myId,sp=profiles[l.sellerId],name=sellerName(l);
+  const main=el('div',{class:'gmain'},phoneArt()),thumbs=el('div',{class:'gthumbs'});
+  const paintPhotos=imgs=>{
+    if(!imgs.length)return;
+    const setMain=i=>{main.textContent='';main.append(el('img',{src:imgs[i],alt:l.model+' photo '+(i+1)}));[...thumbs.children].forEach((b,k)=>b.classList.toggle('on',k===i))};
+    thumbs.textContent='';if(imgs.length>1)imgs.forEach((s,i)=>thumbs.append(el('button',{'aria-label':'Photo '+(i+1),onclick:()=>setMain(i)},el('img',{src:s,alt:''}))));
+    setMain(0);
+  };
+  if(l.np>0){if(photoCache[id])paintPhotos(photoCache[id]);else backend.getPhotos(id).then(a=>{photoCache[id]=a;if(curLive&&back.classList.contains('show'))paintPhotos(a)}).catch(()=>{})}
+  const faved=favs.includes(id),contact=el('span',{});
+  const cb=el('button',{class:'btn sec sm',onclick:()=>{cb.replaceWith(el('span',{style:'font-weight:600'},l.contact))}},'Show contact');
+  const checks=[l.tested&&'Fully tested',l.unlocked&&'Unlocked',l.box&&'Box & accessories'].filter(Boolean).join(', ')||'None claimed';
+  const specs=[['Year',l.year],['Storage',l.storage],['Condition',CONDS[l.condition]||l.condition],['Battery',l.battery?l.battery+'%':'Not given'],['Colour',l.color||'—'],['Meet-up area',sellerCity(l)||'Ask seller'],['Checks',checks],['Posted',ago(l.createdAt)]];
+  const dropped=l.prevPrice&&l.prevPrice>l.price;
+  const stale=Date.now()-l.createdAt>7*864e5;
+  show([
+    el('h2',{style:'padding-right:34px'},l.brand+' '+l.model),
+    el('div',{class:'dgrid'},
+      el('div',{},main,thumbs),
+      el('div',{},
+        el('div',{class:'price'},money(l.price),dropped?el('s',{},money(l.prevPrice)):null),
+        el('div',{style:'margin:6px 0'},el('span',{class:'tag'},'Grade '+l.condition),l.battery?el('span',{class:'tag'},'Battery '+l.battery+'%'):null,l.unlocked?el('span',{class:'tag good'},'Unlocked'):null,l.tested?el('span',{class:'tag good'},'Tested'):null,dropped?el('span',{class:'tag warn'},'↓ Price drop'):null,l.demo?el('span',{class:'tag'},'Demo listing'):null,l.status==='sold'?el('span',{class:'tag warn'},'Sold'):null,expired(l)?el('span',{class:'tag warn'},'Expired'):null),
+        el('dl',{class:'specs'},specs.flatMap(([k,v])=>[el('dt',{},k),el('dd',{},String(v))])),
+        l.notes?el('div',{style:'white-space:pre-wrap;margin:4px 0 8px'},l.notes):null,
+        el('div',{class:'seller',onclick:()=>openProfile(l.sellerId),role:'button',tabindex:'0'},avatar(sp||{name},40),el('div',{},el('b',{},name),el('div',{style:'font-size:12.5px;color:var(--mut)'},sellerCity(l)||'Seller'),starsEl(l.sellerId))),
+        el('div',{style:'display:flex;gap:8px;flex-wrap:wrap;align-items:center'},
+          mine?null:cb,
+          el('button',{class:'btn ghost sm',onclick:()=>{toggleFav(id);openDetail(id,true)}},faved?'♥ Saved':'♡ Save'),
+          mine?null:el('button',{class:'btn ghost sm',onclick:()=>guardProfile(()=>openReport(l))},'⚑ Report')),
+        mine?el('div',{style:'margin-top:14px;padding-top:12px;border-top:1px solid var(--line)'},el('div',{class:'sec-h',style:'margin-top:0'},'Manage your listing'),
+          el('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},
+            el('button',{class:'btn sec sm',onclick:()=>openSell(l)},'Edit'),
+            l.status==='sold'?el('button',{class:'btn sec sm',onclick:async()=>{await backend.save({...l,status:'active',createdAt:Date.now()});toast('Back on the board');close_()}},'Relist'):el('button',{class:'btn sec sm',onclick:async()=>{await backend.save({...l,status:'sold',soldAt:Date.now()});toast('Marked as sold');close_()}},'Mark sold'),
+            (stale||expired(l))&&l.status!=='sold'?el('button',{class:'btn sec sm',onclick:async()=>{await backend.save({...l,createdAt:Date.now()});toast('Bumped to the top');close_()}},'Bump to top'):null,
+            confirmBtn('Remove','danger',async()=>{await backend.remove(l);toast('Listing removed');close_()}))):null,
+        isAdmin&&!mine?el('div',{style:'margin-top:12px'},confirmBtn('Moderator: hide from board','danger',async()=>{await backend.hide(l.id,'moderator');toast('Hidden');close_()})):null
+      ))
+  ],{wide:true,live:()=>openDetail(id,true)});
 }
 
-function openProfile(id){
+function openReport(l){
+  const reason=el('select',{},['Scam or fake listing','Stolen or blacklisted phone','Wrong or misleading details','Offensive content','Other'].map(x=>el('option',{value:x},x)));
+  const det=el('textarea',{rows:3,placeholder:'What should a moderator know? (optional)',maxlength:300});
+  const err=el('div',{class:'err'});
+  const send=el('button',{class:'btn',onclick:async()=>{send.disabled=true;try{await backend.report(l,reason.value,det.value);close_();toast('Thanks – a moderator will take a look.')}catch(e){send.disabled=false;err.textContent='Could not send the report.'}}},'Send report');
+  show([el('h2',{},'Report this listing'),el('p',{class:'sub'},l.brand+' '+l.model+' by '+sellerName(l)),el('label',{},'Reason'),reason,el('label',{},'Details'),det,err,el('div',{class:'acts'},el('button',{class:'btn ghost',onclick:()=>openDetail(l.id)},'Back'),send)]);
+}
+
+function openAdmin(){
+  const rows=reports.length?reports.map(r=>el('div',{class:'prow',style:'align-items:flex-start;cursor:default'},
+    el('div',{class:'m',style:'white-space:normal'},el('b',{style:'white-space:normal'},r.model+' – '+r.reason),el('small',{},(r.detail||'No details')+' · '+ago(r.ts))),
+    el('div',{class:'a',style:'flex-direction:column;align-items:stretch'},
+      el('button',{class:'btn sec sm',onclick:()=>openDetail(r.listingId)},'View'),
+      el('button',{class:'btn danger sm',onclick:async()=>{await backend.hide(r.listingId,r.reason);await backend.clearReport(r.id);toast('Listing hidden')}},'Hide'),
+      el('button',{class:'btn ghost sm',onclick:()=>backend.clearReport(r.id)},'Dismiss')))):[el('div',{class:'empty-s'},'No open reports. 🎉')];
+  show([el('h2',{},'Reports'),el('p',{class:'sub'},'Hidden listings disappear from the board for everyone. Only moderators see this list.'),...rows],{live:openAdmin,silent:true});
+}
+document.getElementById('adminBtn').onclick=()=>openAdmin();
+
+// ---------- favourites ----------
+function openFavs(){
+  const ls=favs.map(id=>listings.find(l=>l.id===id)).filter(Boolean);
+  show([el('h2',{},'Saved phones'),el('p',{class:'sub'},'Your private shortlist.'),
+    ...(ls.length?ls.map(l=>el('div',{class:'prow',onclick:()=>openDetail(l.id)},el('div',{class:'m'},el('b',{},l.brand+' '+l.model+' · '+l.storage),el('small',{},(live(l)?money(l.price):'No longer available')+' · '+sellerName(l))),el('div',{class:'a'},el('button',{class:'btn ghost sm',onclick:e=>{e.stopPropagation();toggleFav(l.id);openFavs()}},'Remove')))):[el('div',{class:'empty-s'},'Nothing saved yet. Tap ♡ Save on a listing.')])],{live:openFavs,silent:true});
+}
+document.getElementById('favBtn').onclick=openFavs;
+
+// ---------- profile ----------
+function openProfile(id,silent){
   const p=profiles[id],mine=id===myId;
-  const ls=listings.filter(l=>l.sellerId===id).sort((a,b)=>b.createdAt-a.createdAt);
-  const act=ls.filter(l=>l.status!=='sold'),sold=ls.length-act.length;
+  const ls=listings.filter(l=>l.sellerId===id&&!hiddenIds.has(l.id)).sort((a,b)=>b.createdAt-a.createdAt);
+  const act=ls.filter(l=>l.status!=='sold'&&!expired(l)),sold=ls.filter(l=>l.status==='sold'),exp=ls.filter(expired);
   const name=(p&&p.name)||(ls[0]&&ls[0].seller)||'Seller';
-  const rows=act.length?act.map(l=>el('div',{class:'prow',onclick:()=>openDetail(l.id)},el('span',{},l.brand+' '+l.model+' · '+l.storage),el('b',{},php(l.price)))):[el('div',{style:'color:#5a6280;margin-top:6px'},mine?'You have nothing listed. Tap “Post a phone” to add one.':'Nothing listed right now.')];
-  open_(el('div',{class:'phead'},avatar(p||{name},64),el('div',{},el('h2',{style:'margin:0'},name),el('div',{style:'color:#5a6280;font-size:13px'},[p&&p.city,p&&p.joined?'Member since '+new Date(p.joined).toLocaleDateString('en-US',{month:'short',year:'numeric'}):null].filter(Boolean).join(' · ')||'No profile details'))),
+  const row=(l,manage)=>el('div',{class:'prow',onclick:()=>openDetail(l.id)},el('div',{class:'m'},el('b',{},l.brand+' '+l.model+' · '+l.storage),el('small',{},money(l.price)+' · '+ago(l.createdAt)+(l.status==='sold'?' · sold':expired(l)?' · expired':''))),
+    manage?el('div',{class:'a'},el('button',{class:'btn sec sm',onclick:e=>{e.stopPropagation();openSell(l)}},'Edit'),
+      l.status==='sold'||expired(l)?el('button',{class:'btn sec sm',onclick:async e=>{e.stopPropagation();await backend.save({...l,status:'active',createdAt:Date.now()});toast('Back on the board')}},'Relist'):el('button',{class:'btn sec sm',onclick:async e=>{e.stopPropagation();await backend.save({...l,status:'sold',soldAt:Date.now()});toast('Marked as sold')}},'Sold')):null);
+  const rv=[];for(const k in reviews){const r=reviews[k]&&reviews[k][id];if(r)rv.push({...r,by:k})}rv.sort((a,b)=>b.ts-a.ts);
+  const myRv=(reviews[myId]||{})[id];
+  const kids=[
+    el('div',{class:'phead'},avatar(p||{name},64),el('div',{},el('h2',{style:'margin:0'},name),starsEl(id),el('div',{style:'color:var(--mut);font-size:13px;margin-top:2px'},[p&&p.city,p&&p.joined?'Member since '+new Date(p.joined).toLocaleDateString('en-US',{month:'short',year:'numeric'}):null].filter(Boolean).join(' · ')||'No profile details'))),
     p&&p.bio?el('div',{style:'white-space:pre-wrap;margin:6px 0'},p.bio):null,
-    el('div',{class:'stats'},el('div',{},el('b',{},String(act.length)),'for sale'),el('div',{},el('b',{},String(sold)),'sold')),
-    el('label',{},mine?'Your listings':'Listings'),...rows,
-    el('div',{class:'acts'},mine?el('button',{class:'btn ghost',onclick:()=>openProfileForm(false)},'Edit profile'):null,el('button',{class:'btn',onclick:close_},'Close')));
+    el('div',{class:'stats'},el('div',{},el('b',{},String(act.length)),el('span',{},'for sale')),el('div',{},el('b',{},String(sold.length)),el('span',{},'sold')),el('div',{},el('b',{},String(rv.length)),el('span',{},'reviews'))),
+    el('div',{class:'sec-h'},mine?'Your listings':'For sale'),
+    ...(act.length?act.map(l=>row(l,mine)):[el('div',{style:'color:var(--mut)'},mine?'Nothing listed. Tap “Post a phone” to add one.':'Nothing listed right now.')]),
+    exp.length&&mine?[el('div',{class:'sec-h'},'Expired (30+ days) – relist to bring back'),...exp.map(l=>row(l,true))]:null,
+    sold.length?[el('div',{class:'sec-h'},'Sold'),...sold.slice(0,5).map(l=>row(l,mine))]:null,
+    el('div',{class:'sec-h'},'Reviews'),
+    ...(rv.length?rv.slice(0,6).map(r=>el('div',{class:'rev'},el('div',{style:'display:flex;gap:8px;align-items:center'},avatar(profiles[r.by]||{name:'?'},24),el('b',{},(profiles[r.by]&&profiles[r.by].name)||'A buyer'),el('span',{class:'stars'},'★'.repeat(r.stars)+'☆'.repeat(5-r.stars)),el('small',{style:'color:var(--mut)'},ago(r.ts))),r.text?el('div',{style:'margin-top:4px'},r.text):null)):[el('div',{style:'color:var(--mut)'},'No reviews yet.')])
+  ];
+  if(!mine&&!silent)kids.push(reviewForm(id,myRv));
+  else if(!mine)kids.push(el('div',{class:'note blue'},'Reviews and ratings update live.'));
+  kids.push(el('div',{class:'acts'},mine?el('button',{class:'btn ghost',onclick:()=>openProfileForm(false)},'Edit profile'):null,el('button',{class:'btn',onclick:close_},'Close')));
+  show(kids,{live:()=>openProfile(id,true),silent});
 }
-
+function reviewForm(sid,mineRv){
+  let stars=mineRv?mineRv.stars:0;
+  const text=el('textarea',{rows:2,maxlength:240,placeholder:'How did the deal go? (optional)'});text.value=mineRv?mineRv.text||'':'';
+  const pick=el('div',{class:'starpick'}),err=el('div',{class:'err'});
+  const paint=()=>{pick.textContent='';for(let i=1;i<=5;i++)pick.append(el('button',{class:i<=stars?'on':'','aria-label':i+' star'+(i>1?'s':''),onclick:()=>{stars=i;paint()}},'★'))};paint();
+  const go=el('button',{class:'btn sm',onclick:async()=>{
+    if(!stars)return err.textContent='Pick a star rating first.';
+    if(!myProfile()){return guardProfile(()=>openProfile(sid))}
+    go.disabled=true;
+    try{await backend.saveReview(sid,{stars,text:text.value.trim(),ts:Date.now()});toast('Thanks for the review!');openProfile(sid)}catch(e){go.disabled=false;err.textContent='Could not save your review.'}
+  }},mineRv?'Update review':'Post review');
+  return el('div',{style:'margin-top:14px;padding:14px;border-radius:12px;background:#f6f8fd'},el('div',{class:'sec-h',style:'margin:0 0 6px'},mineRv?'Your review':'Dealt with this seller? Leave a review'),pick,text,err,el('div',{style:'margin-top:8px'},go));
+}
 function openProfileForm(first,next){
   const old=myProfile();
   let color=(old&&old.color)||COLORS[Math.floor(Math.random()*COLORS.length)];
-  const f={name:el('input',{maxlength:30,placeholder:'Shown on your listings',value:old?old.name:''}),
+  const f={name:el('input',{maxlength:30,placeholder:'Shown on your listings',value:old?old.name:'',autocomplete:'nickname'}),
     city:el('input',{maxlength:40,placeholder:'e.g. Quezon City',value:old?old.city||'':''}),
-    contact:el('input',{maxlength:80,placeholder:'Viber / Messenger / phone – default for new listings',value:old?old.contact||'':''}),
+    contact:el('input',{maxlength:80,placeholder:'Viber / Messenger / phone',value:old?old.contact||'':''}),
     bio:el('textarea',{rows:3,maxlength:200,placeholder:'A line about you – what you sell, where you meet…'})};
   f.bio.value=old?old.bio||'':'';
-  const err=el('div',{class:'err'});
-  const sw=el('div',{class:'swatches'});
-  const paintSw=()=>{sw.textContent='';COLORS.forEach(c=>sw.append(el('button',{class:'sw'+(c===color?' on':''),style:'background:'+c,'aria-label':'Avatar colour '+c,onclick:()=>{color=c;paintSw()}})))};
-  paintSw();
+  const err=el('div',{class:'err'}),sw=el('div',{class:'swatches'});
+  const paintSw=()=>{sw.textContent='';COLORS.forEach(c=>sw.append(el('button',{class:'sw'+(c===color?' on':''),style:'background:'+c,'aria-label':'Avatar colour',onclick:()=>{color=c;paintSw()}})))};paintSw();
   const save=el('button',{class:'btn',onclick:async()=>{
     const name=f.name.value.trim();
     if(name.length<2)return err.textContent='Pick a display name (2–30 characters).';
     save.disabled=true;
     try{
       await backend.saveProfile({name,city:f.city.value.trim(),contact:f.contact.value.trim(),bio:f.bio.value.trim(),color,joined:(old&&old.joined)||Date.now()});
-      close_();toast(first?'Welcome aboard, '+name+'!':'Profile saved');
-      if(next)setTimeout(next,200);
+      close_();toast(first?'Welcome aboard, '+name+'!':'Profile saved');if(next)setTimeout(next,200);
     }catch(e){save.disabled=false;err.textContent='Could not save – you may need Contributor access to this page.'}
   }},first?'Create profile':'Save');
-  open_(el('h2',{},first?'Sign up to sell':'Edit profile'),
-    first?el('div',{class:'note blue',style:'margin:0 0 6px'},'This is a static demo, so there are no passwords or accounts: your profile and anything you post stay in this browser only.'):null,
+  show([el('h2',{},first?'Create your seller profile':'Edit profile'),
+    first?el('div',{class:'note blue',style:'margin:8px 0 0'},store==='db'?'You’re signed in through your Claude account, so there’s no separate password. This profile is what buyers see.':'This is a demo, so there are no passwords or accounts: your profile and anything you post stay in this browser only.'):null,
     el('label',{},'Display name'),f.name,
     el('div',{class:'grid2'},el('div',{},el('label',{},'City / area'),f.city),el('div',{},el('label',{},'Preferred contact'),f.contact)),
     el('label',{},'About you'),f.bio,el('label',{},'Avatar colour'),sw,
-    err,el('div',{class:'acts'},el('button',{class:'btn ghost',onclick:close_},first?'Maybe later':'Cancel'),save));
+    err,el('div',{class:'acts'},el('button',{class:'btn ghost',onclick:close_},first?'Maybe later':'Cancel'),save)]);
 }
 
-document.getElementById('sellBtn').onclick=()=>guardProfile(openSell);
-function openSell(){
-  const f={},me=myProfile();
+// ---------- filters ----------
+function openFilters(){
+  const f=gate.f,count=el('span',{});
+  const upd=()=>{gate.sp=0;renderBoard();count.textContent=matches().length};
+  const num=(key,ph)=>{const i=el('input',{type:'number',min:0,step:500,placeholder:ph,value:f[key]});i.oninput=()=>{f[key]=i.value;upd()};return i};
+  const sel=(key,opts,label)=>{const s=el('select',{},[el('option',{value:''},label),...opts.map(o=>el('option',{value:o},o))]);s.value=f[key];s.onchange=()=>{f[key]=s.value;upd()};return s};
+  const chk=(key,label)=>{const c=el('input',{type:'checkbox'});c.checked=f[key];c.onchange=()=>{f[key]=c.checked;upd()};return el('label',{class:'chk'},c,label)};
+  const conds=el('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},Object.entries(CONDS).map(([k,v])=>{const c=el('input',{type:'checkbox'});c.checked=f.conds.includes(k);c.onchange=()=>{f.conds=c.checked?f.conds.concat(k):f.conds.filter(x=>x!==k);upd()};return el('label',{class:'chk'},c,v)}));
+  const batt=el('input',{type:'number',min:1,max:100,placeholder:'e.g. 85',value:f.batt});batt.oninput=()=>{f.batt=batt.value;upd()};
+  const sort=el('select',{},[['new','Newest first'],['low','Price: low to high'],['high','Price: high to low']].map(([v,l])=>el('option',{value:v},l)));sort.value=f.sort;sort.onchange=()=>{f.sort=sort.value;upd()};
+  show([el('h2',{},'Filters'),el('p',{class:'sub'},'Results show on the board, across all brands.'),
+    el('label',{},'Brand'),sel('brand',BRANDS,'Any brand'),
+    el('label',{},'Price (₱)'),el('div',{class:'rng'},num('min','Min'),num('max','Max')),
+    el('label',{},'Condition'),conds,
+    el('div',{class:'grid2'},el('div',{},el('label',{},'Min battery health %'),batt),el('div',{},el('label',{},'Storage'),sel('storage',['64 GB','128 GB','256 GB','512 GB','1 TB','2 TB'],'Any'))),
+    el('label',{},'Only show'),chk('unlocked','Unlocked'),chk('tested','Fully tested'),chk('photos','With photos'),
+    el('label',{},'Sort'),sort,
+    el('div',{class:'acts'},el('button',{class:'btn ghost',onclick:()=>{gate.f=F0();gate.sp=0;renderBoard();openFilters()}},'Clear all'),el('button',{class:'btn',onclick:close_},el('span',{},'Show '),count,' results'))]);
+  count.textContent=matches().length;
+}
+document.getElementById('fBtn').onclick=openFilters;
+
+// ---------- post / edit a phone ----------
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=640,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let q=.74,d=c.toDataURL('image/jpeg',q);while(d.length>90000&&q>.35){q-=.1;d=c.toDataURL('image/jpeg',q)}res(d)};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function openSell(existing){
+  const edit=!!existing,me=myProfile(),f={};
+  if(!me)return guardProfile(()=>openSell(existing));
   const field=(label,node)=>el('div',{},el('label',{},label),node);
   f.brand=el('select',{},BRANDS.map(b=>el('option',{value:b},b)));
-  if(gate.pins[0])f.brand.value=gate.pins[0];
-  f.model=el('select',{});
-  f.other=el('input',{placeholder:'e.g. Nothing Phone (2)',style:'display:none;margin-top:6px'});
-  f.year=el('input',{type:'number',min:2010,max:2027,value:2025});
-  f.storage=el('select',{});
+  f.model=el('select',{});f.other=el('input',{placeholder:'e.g. Nothing Phone (2)',style:'display:none;margin-top:6px',maxlength:40});
+  f.year=el('input',{type:'number',min:2010,max:2027,value:2025});f.storage=el('select',{});
   f.cond=el('select',{},Object.entries(CONDS).map(([k,v])=>el('option',{value:k},v)));
-  f.battery=el('input',{type:'number',min:1,max:100,placeholder:'e.g. 91'});
-  f.color=el('input',{placeholder:'e.g. Natural Titanium'});
+  f.battery=el('input',{type:'number',min:1,max:100,placeholder:'e.g. 91'});f.color=el('input',{placeholder:'e.g. Natural Titanium',maxlength:30});
   f.price=el('input',{type:'number',min:500,step:100,placeholder:'e.g. 32000'});
-  f.contact=el('input',{placeholder:'Viber / Messenger / phone – shown only when a buyer taps Show',value:me.contact||''});
-  f.notes=el('textarea',{rows:3,placeholder:'Scratches, repairs, what\'s included, meet-up area…'});
+  f.city=el('input',{placeholder:'Where you can meet',maxlength:40,value:me.city||''});
+  f.contact=el('input',{placeholder:'Viber / Messenger / phone – shown when a buyer taps “Show contact”',maxlength:80,value:me.contact||''});
+  f.notes=el('textarea',{rows:3,maxlength:500,placeholder:'Scratches, repairs, what\'s included…'});
   f.tested=el('input',{type:'checkbox'});f.unlocked=el('input',{type:'checkbox'});f.box=el('input',{type:'checkbox'});
-  const err=el('div',{class:'err'});
-  function fillModels(){
-    const b=f.brand.value,list=CAT[b];
-    f.model.textContent='';
-    list.forEach((x,i)=>f.model.append(el('option',{value:i},x.n+' ('+x.y+')')));
-    f.model.append(el('option',{value:'other'},'Other / not listed…'));
-    fillStorage();
+  const err=el('div',{class:'err'}),prev=el('div',{class:'preview'});
+  let imgs=[],imgsChanged=false;
+  const thumbs=el('div',{class:'thumbs'}),file=el('input',{type:'file',accept:'image/*',multiple:'true',style:'display:none'});
+  const paintThumbs=()=>{thumbs.textContent='';imgs.forEach((s,i)=>thumbs.append(el('div',{class:'thumb'},el('img',{src:s,alt:''}),el('button',{'aria-label':'Remove photo',onclick:()=>{imgs.splice(i,1);imgsChanged=true;paintThumbs()}},'×'))))};
+  file.onchange=async()=>{for(const fl of [...file.files]){if(imgs.length>=3){toast('Up to 3 photos per listing.');break}try{imgs.push(await shrink(fl));imgsChanged=true}catch(e){toast('Couldn’t read that image.')}}file.value='';paintThumbs()};
+  const drop=el('div',{class:'drop',tabindex:'0',role:'button',onclick:()=>file.click(),onkeydown:e=>{if(e.key==='Enter')file.click()}},'📷  Add up to 3 photos',el('div',{style:'font-size:12px'},'Front, back and the battery-health screen sell fastest'));
+  function fillModels(keepName){
+    const b=f.brand.value,list=CAT[b];f.model.textContent='';
+    list.forEach((x,i)=>f.model.append(el('option',{value:i},x.n+' ('+x.y+')')));f.model.append(el('option',{value:'other'},'Other / not listed…'));fillStorage();
   }
   function fillStorage(){
     const b=f.brand.value,v=f.model.value,isOther=v==='other'||b==='Other';
-    f.other.style.display=isOther?'':'none';
-    f.model.style.display=b==='Other'?'none':'';
+    f.other.style.display=isOther?'':'none';f.model.style.display=b==='Other'?'none':'';
     let opts=['64 GB','128 GB','256 GB','512 GB','1 TB','2 TB'];
     if(!isOther){const x=CAT[b][+v];opts=x.s;f.year.value=x.y}
-    f.storage.textContent='';opts.forEach(o=>f.storage.append(el('option',{value:o},o)));
+    const cur=f.storage.value;f.storage.textContent='';opts.forEach(o=>f.storage.append(el('option',{value:o},o)));if(opts.includes(cur))f.storage.value=cur;
+    updatePrev();
   }
-  f.brand.onchange=fillModels;f.model.onchange=fillStorage;
+  const modelName=()=>{const b=f.brand.value,v=f.model.value;return v==='other'||b==='Other'?f.other.value.trim():CAT[b][+v].n};
+  function updatePrev(){
+    const p=Math.round(+f.price.value);
+    prev.textContent='';prev.append(el('small',{},'PREVIEW ON THE BOARD'),[f.year.value,(modelName()||'MODEL').toUpperCase(),f.storage.value.replace(/\s/g,''),p?p.toLocaleString('en-US'):'0'].join('  '));
+  }
+  f.brand.onchange=()=>fillModels();f.model.onchange=fillStorage;
+  [f.other,f.year,f.price,f.storage].forEach(x=>x.addEventListener('input',updatePrev));
+  if(gate.pins[0]&&!edit)f.brand.value=gate.pins[0];
   fillModels();
+  if(edit){
+    f.brand.value=existing.brand;fillModels();
+    const idx=CAT[existing.brand].findIndex(x=>x.n===existing.model);
+    if(existing.brand!=='Other'){f.model.value=idx>=0?String(idx):'other'}
+    fillStorage();
+    if(existing.brand==='Other'||idx<0)f.other.value=existing.model;
+    f.other.style.display=(existing.brand==='Other'||idx<0)?'':'none';
+    f.year.value=existing.year;f.storage.value=existing.storage;f.cond.value=existing.condition;f.battery.value=existing.battery||'';f.color.value=existing.color||'';
+    f.price.value=existing.price;f.city.value=existing.city||me.city||'';f.contact.value=existing.contact||'';f.notes.value=existing.notes||'';
+    f.tested.checked=!!existing.tested;f.unlocked.checked=!!existing.unlocked;f.box.checked=!!existing.box;
+    if(existing.np>0)backend.getPhotos(existing.id).then(a=>{if(!imgsChanged){imgs=a.slice();paintThumbs()}}).catch(()=>{});
+    updatePrev();
+  }
   const submit=el('button',{class:'btn',onclick:async()=>{
-    const b=f.brand.value,v=f.model.value,isOther=v==='other'||b==='Other';
-    const model=isOther?f.other.value.trim():CAT[b][+v].n;
-    const price=Math.round(+f.price.value),year=Math.round(+f.year.value),battery=f.battery.value?Math.round(+f.battery.value):null;
-    const contact=f.contact.value.trim();
+    const b=f.brand.value,model=modelName(),price=Math.round(+f.price.value),year=Math.round(+f.year.value),battery=f.battery.value?Math.round(+f.battery.value):null,contact=f.contact.value.trim();
     if(!model)return err.textContent='Enter the model name.';
     if(!(price>=500&&price<=1000000))return err.textContent='Enter a price in PHP (500 – 1,000,000).';
     if(!(year>=2010&&year<=2027))return err.textContent='Enter a valid release year.';
     if(battery!==null&&!(battery>=1&&battery<=100))return err.textContent='Battery health must be 1–100%.';
     if(!contact)return err.textContent='Add a way for buyers to reach you.';
-    const l={id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),brand:b,model:model.slice(0,40),year,storage:f.storage.value,price,condition:f.cond.value,battery,
-      color:f.color.value.trim().slice(0,30),notes:f.notes.value.trim().slice(0,500),seller:me.name,contact:contact.slice(0,80),sellerId:myId,
-      tested:f.tested.checked,unlocked:f.unlocked.checked,box:f.box.checked,status:'active',createdAt:Date.now()};
+    const base=edit?existing:{id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),status:'active',createdAt:Date.now(),sellerId:myId};
+    const l={...base,brand:b,model:model.slice(0,40),year,storage:f.storage.value,price,condition:f.cond.value,battery,color:f.color.value.trim().slice(0,30),notes:f.notes.value.trim().slice(0,500),
+      seller:me.name,city:f.city.value.trim().slice(0,40),contact:contact.slice(0,80),tested:f.tested.checked,unlocked:f.unlocked.checked,box:f.box.checked,np:imgs.length,updatedAt:Date.now()};
+    if(edit&&price<existing.price){l.prevPrice=existing.price;l.droppedAt=Date.now()}
+    else if(edit&&price>existing.price){delete l.prevPrice;delete l.droppedAt}
     submit.disabled=true;
-    try{await backend.save(l);close_()}
-    catch(e){submit.disabled=false;err.textContent='Could not post – you may need Contributor access to this page.'}
-  }},'Post to the board');
-  open_(el('h2',{},'Post a phone'),
+    try{
+      if(!edit||imgsChanged){await backend.setPhotos(l.id,imgs);photoCache[l.id]=imgs.slice()}
+      await backend.save(l);
+      close_();toast(edit?'Listing updated':'Posted! Watch it land on the board.');
+    }catch(e){submit.disabled=false;err.textContent='Could not save – you may need Contributor access to this page.'}
+  }},edit?'Save changes':'Post to the board');
+  show([el('h2',{},edit?'Edit listing':'Post a phone'),el('p',{class:'sub'},edit?'Lower the price and it gets a “Price drop” badge.':'Takes about a minute. You can edit or remove it any time.'),
     el('div',{class:'grid2'},field('Brand',f.brand),field('Model',el('div',{},f.model,f.other))),
     el('div',{class:'grid2'},field('Release year',f.year),field('Storage',f.storage)),
     el('div',{class:'grid2'},field('Condition',f.cond),field('Battery health % (optional)',f.battery)),
-    el('div',{class:'grid2'},field('Colour',f.color),field('Price (PHP)',f.price)),
-    el('label',{},'Checks'),
-    el('label',{class:'chk'},f.tested,'Fully tested – all functions work'),
-    el('label',{class:'chk'},f.unlocked,'Network / carrier unlocked'),
-    el('label',{class:'chk'},f.box,'Includes box & accessories'),
-    field('Notes',f.notes),field('Contact',f.contact),
-    err,el('div',{class:'acts'},el('button',{class:'btn ghost',onclick:close_},'Cancel'),submit));
+    el('div',{class:'grid2'},field('Colour',f.color),field('Price (PHP)',f.price)),prev,
+    el('label',{},'Photos'),drop,file,thumbs,
+    el('label',{},'Checks'),el('label',{class:'chk'},f.tested,'Fully tested – all functions work'),el('label',{class:'chk'},f.unlocked,'Network / carrier unlocked'),el('label',{class:'chk'},f.box,'Includes box & accessories'),
+    field('Notes',f.notes),el('div',{class:'grid2'},field('Meet-up area',f.city),field('Contact',f.contact)),
+    err,el('div',{class:'acts'},el('button',{class:'btn ghost',onclick:close_},'Cancel'),submit)]);
 }
+document.getElementById('sellBtn').onclick=()=>guardProfile(()=>openSell());
+
+// ---------- wiring ----------
+setInterval(tick,100);
+setInterval(()=>{if(loaded&&!back.classList.contains('show'))renderBoard()},60000);
+document.getElementById('q').addEventListener('input',e=>{gate.q=e.target.value.trim();gate.sp=0;renderBoard()});
+const boardEl=document.getElementById('board');
+boardEl.addEventListener('mouseenter',()=>gate.paused=true);
+boardEl.addEventListener('mouseleave',()=>gate.paused=false);
 init();
 </script>
 </body>
