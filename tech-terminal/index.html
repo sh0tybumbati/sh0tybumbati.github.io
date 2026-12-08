@@ -197,7 +197,7 @@ async function init(){
     dbh=db;store='db';
     db.collection('profiles').onSnapshot(s=>{
       profiles={};s.docs.forEach(d=>profiles[d.id]=d.data());
-      profilesReady=true;updateMe();renderBoard();maybePrompt();
+      profilesReady=true;updateMe();renderBoard();
     },()=>{});
     db.collection('listings').onSnapshot(snap=>{
       clearTimeout(timer);
@@ -217,11 +217,7 @@ function fallback(msg){
   listings=lsGet('pg-local',null);if(!listings){listings=seedDemo();lsSet('pg-local',listings)}loaded=true;
   myId=lsGet('pg-me',null)||(()=>{const i='u'+Math.random().toString(36).slice(2);lsSet('pg-me',i);return i})();
   const p=lsGet('pg-profile',null);profiles=Object.assign({},DEMO_PROFILES,p?{[myId]:p}:{});profilesReady=true;
-  setStatus(msg);updateMe();renderAll();maybePrompt();
-}
-function maybePrompt(){
-  if(prompted||!profilesReady||myProfile())return;
-  prompted=true;setTimeout(()=>{if(!myProfile()&&!back.classList.contains('show'))openProfileForm(true)},900);
+  setStatus(msg);updateMe();renderAll();
 }
 function setStatus(msg){
   const s=document.getElementById('status');s.textContent='';
