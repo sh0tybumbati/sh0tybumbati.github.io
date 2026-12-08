@@ -464,7 +464,7 @@ function openProfileForm(first,next){
     }catch(e){save.disabled=false;err.textContent='Could not save – you may need Contributor access to this page.'}
   }},first?'Create profile':'Save');
   open_(el('h2',{},first?'Sign up to sell':'Edit profile'),
-    first?el('div',{class:'note blue',style:'margin:0 0 6px'},'You’re already signed in through your Claude account, so there’s no separate password to remember. Create your seller profile once and you’re ready to post.'):null,
+    first?el('div',{class:'note blue',style:'margin:0 0 6px'},'This is a static demo, so there are no passwords or accounts: your profile and anything you post stay in this browser only.'):null,
     el('label',{},'Display name'),f.name,
     el('div',{class:'grid2'},el('div',{},el('label',{},'City / area'),f.city),el('div',{},el('label',{},'Preferred contact'),f.contact)),
     el('label',{},'About you'),f.bio,el('label',{},'Avatar colour'),sw,
