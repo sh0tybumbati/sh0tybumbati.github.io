@@ -90,6 +90,12 @@ header.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justi
 .fchip{background:#2a2f3a;color:#e8ecf8;border:0;border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer}
 .fchip:after{content:" ×";opacity:.7}
 .hint{color:#8d94a8;font-size:12px}
+.fchip.save{background:var(--amber);color:#2a1d00;font-weight:600}.fchip.save:after{content:''}
+details.tips{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fafbfe}
+details.tips summary{cursor:pointer;font-weight:600}
+details.tips ul{margin:8px 0 2px;padding-left:18px;color:#2b3350}details.tips li{margin:3px 0}
+.flinks{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
+.info h3{margin:18px 0 4px;font-size:15px}.info p,.info li{color:#2b3350}.info ul{padding-left:20px}
 /* forms */
 input,select,textarea{font:inherit;padding:10px 11px;border:1px solid #c5ccdf;border-radius:9px;background:#fff;color:var(--text);width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid #2c52a833;border-color:var(--brand2)}
@@ -106,6 +112,7 @@ label{display:block;font-size:12px;font-weight:600;color:#4a5170;margin:12px 0 5
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
 .modal h2{margin:0 0 4px;font-size:20px;letter-spacing:-.2px}
 .modal .sub{color:var(--mut);margin:0 0 8px}
+.linkbtn{background:none;border:0;color:var(--brand2);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
 .mx{position:absolute;right:12px;top:10px;border:0;background:#eef1f8;border-radius:50%;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer;color:var(--mut)}
 .mx:hover{background:#dfe5f4}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
@@ -199,7 +206,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);fo
     <div class="hint" id="hint"></div>
   </div>
 </main>
-<footer>Tech Terminal is a peer-to-peer board: sellers and buyers deal directly. Meet in busy public places, check the phone (IMEI, activation lock, battery) before paying, and never send money in advance.</footer>
+<footer>Tech Terminal is a peer-to-peer board: sellers and buyers deal directly. Meet in busy public places, check the phone (IMEI, activation lock, battery) before paying, and never send money in advance.<div class="flinks"><button class="linkbtn" data-i="safety">Safety tips</button><button class="linkbtn" data-i="terms">Terms of use</button><button class="linkbtn" data-i="privacy">Privacy notice</button></div></footer>
 
 <div class="back" id="back" role="dialog" aria-modal="true"><div class="modal" id="modal" tabindex="-1"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -247,7 +254,7 @@ function seedDemo(){const now=Date.now();return DEMO_ROWS.map((r,i)=>({id:'demo-
 
 var DEMO_PROFILES=window.DEMO_PROFILES||{},DEMO_ROWS=window.DEMO_ROWS||null,DEMO_REVIEWS=window.DEMO_REVIEWS||{};
 var listings=[],legacy=[],inv={},loaded=false,seen=false,prevIds=new Set(),store=null,myId='local',mode='connecting',isAdmin=false;
-var profiles={},profilesReady=false,reviews={},hiddenIds=new Set(),reports=[],favs=[],dbh=null,seedMode=false;
+var profiles={},profilesReady=false,reviews={},hiddenIds=new Set(),reports=[],favs=[],searches=[],dbh=null,seedMode=false;
 const CYCLE_MS=8000,EXP_MS=30*864e5;
 const F0=()=>({min:'',max:'',conds:[],batt:'',unlocked:false,tested:false,photos:false,storage:'',brand:'',sort:'new'});
 const gate={q:'',pins:[],sp:0,paused:false,f:F0(),pn:[{brand:null,page:0,t0:Date.now(),hold:0},{brand:null,page:0,t0:Date.now()-4000,hold:0}]};
@@ -312,7 +319,22 @@ const backend={
   },
   async hide(id,reason){if(store==='db')await dbh.collection('hidden').doc(id).set({reason,ts:Date.now()});else{hiddenIds.add(id);renderAll()}},
   async clearReport(id){if(store==='db')await dbh.collection('reports').doc(id).delete()},
-  async saveFavs(a){if(store==='db')await dbh.collection('data/users/'+myId).doc('favs').set({ids:a});else lsSet('pg-favs',a)}
+  async saveFavs(a){if(store==='db')await dbh.collection('data/users/'+myId).doc('favs').set({ids:a});else lsSet('pg-favs',a)},
+  async saveSearches(a){if(store==='db')await dbh.collection('data/users/'+myId).doc('searches').set({list:a});else lsSet('pg-searches',a)},
+  async deleteMine(){
+    if(store==='db'){
+      for(const l of listings.filter(x=>x.sellerId===myId)){
+        if(l.np)try{await dbh.collection('photos').doc(l.id).delete()}catch(e){}
+        if(l._src==='legacy')try{await dbh.collection('listings').doc(l.id).delete()}catch(e){}
+      }
+      for(const c of['inventory','profiles','reviews'])try{await dbh.collection(c).doc(myId).delete()}catch(e){}
+      for(const k of['favs','searches'])try{await dbh.collection('data/users/'+myId).doc(k).delete()}catch(e){}
+    }else{
+      listings=listings.filter(l=>l.sellerId!==myId);lsSet('pg-local',listings);delete profiles[myId];delete reviews[myId];favs=[];searches=[];
+      ['pg-profile','pg-favs','pg-searches','pg-photos','pg-reviews'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+      updateMe();updateFavBadge();renderAll();
+    }
+  }
 };
 
 async function init(){
@@ -332,6 +354,7 @@ async function init(){
     db.collection('reviews').onSnapshot(s=>{reviews={};s.docs.forEach(d=>reviews[d.id]=d.data());refreshModal()},()=>{});
     db.collection('hidden').onSnapshot(s=>{hiddenIds=new Set(s.docs.map(d=>d.id));renderBoard()},()=>{});
     db.collection('data/users/'+myId).doc('favs').onSnapshot(s=>{favs=s.exists?(s.data().ids||[]):[];updateFavBadge()},()=>{});
+    db.collection('data/users/'+myId).doc('searches').onSnapshot(s=>{searches=s.exists?(s.data().list||[]):[];refreshModal()},()=>{});
     if(isAdmin){document.getElementById('adminBtn').style.display='';db.collection('reports').onSnapshot(s=>{reports=s.docs.map(d=>d.data()).sort((a,b)=>b.ts-a.ts);document.getElementById('repN').textContent=reports.length;refreshModal()},()=>{})}
   }catch(e){clearTimeout(timer);fallback('Shared board unavailable')}
 }
@@ -344,7 +367,7 @@ function fallback(msg){
   myId=lsGet('pg-me',null)||(()=>{const i='u'+Math.random().toString(36).slice(2);lsSet('pg-me',i);return i})();
   const p=lsGet('pg-profile',null);profiles=Object.assign({},DEMO_PROFILES,p?{[myId]:p}:{});profilesReady=true;
   reviews=Object.assign({},DEMO_REVIEWS,lsGet('pg-reviews',{}));
-  favs=lsGet('pg-favs',[]);
+  favs=lsGet('pg-favs',[]);searches=lsGet('pg-searches',[]);
   setStatus(msg);updateMe();updateFavBadge();renderAll();
 }
 function setStatus(msg){
@@ -406,8 +429,8 @@ function buildBoard(){
 // ---------- the sign ----------
 function cycleBrands(){const b=BRANDS.filter(x=>active().some(l=>l.brand===x));return b.length?b:['Apple','Samsung']}
 const rowsOf=b=>active().filter(l=>l.brand===b).sort((a,c)=>c.createdAt-a.createdAt);
-function passes(l){
-  const f=gate.f,q=gate.q.toLowerCase();
+function passes(l,qq,ff){
+  const f=ff||gate.f,q=(qq===undefined?gate.q:qq).toLowerCase();
   if(q&&!(l.brand+' '+l.model+' '+l.storage+' '+l.year+' '+(l.color||'')).toLowerCase().includes(q))return false;
   if(f.brand&&l.brand!==f.brand)return false;
   if(f.min&&l.price<+f.min)return false;if(f.max&&l.price>+f.max)return false;
@@ -417,9 +440,10 @@ function passes(l){
   if(f.storage&&l.storage!==f.storage)return false;
   return true;
 }
-function filtersActive(){const f=gate.f;return[f.brand,f.min,f.max,f.conds.length,f.batt,f.unlocked,f.tested,f.photos,f.storage].filter(Boolean).length}
+function filtersActive(){const f=gate.f;return[f.brand,f.min,f.max,f.conds.length,f.batt,f.unlocked,f.tested,f.photos,f.storage,f.sort!=='new'].filter(Boolean).length}
 const searchMode=()=>!!gate.q||filtersActive()>0;
-function matches(){const s=gate.f.sort;return active().filter(passes).sort((a,b)=>s==='low'?a.price-b.price:s==='high'?b.price-a.price:b.createdAt-a.createdAt)}
+function nearScore(l){const c=((myProfile()||{}).city||'').trim().toLowerCase();if(!c)return 0;const lc=(sellerCity(l)||'').toLowerCase();return lc&&(lc.includes(c)||c.includes(lc))?1:0}
+function matches(){const s=gate.f.sort;return active().filter(l=>passes(l)).sort((a,b)=>s==='low'?a.price-b.price:s==='high'?b.price-a.price:s==='near'?(nearScore(b)-nearScore(a))||(b.createdAt-a.createdAt):b.createdAt-a.createdAt)}
 function single(){return !searchMode()&&!gate.pins.length&&cycleBrands().length===1}
 function nPages(i){const n=rowsOf(gate.pn[i].brand).length;return Math.max(1,Math.ceil(n/(single()?12:6)))}
 function nextBrand(i){
@@ -454,7 +478,8 @@ function boardView(){
 function announce(ids){
   const l=listings.filter(x=>ids.includes(x.id)&&live(x)).sort((a,b)=>b.createdAt-a.createdAt)[0];
   if(!l)return;
-  toast('NEW · '+l.brand+' '+l.model+' '+l.storage+' – '+money(l.price));
+  const hit=l.sellerId!==myId&&searches.find(s=>passes(l,s.q||'',s.f||F0()));
+  toast(hit?'Saved search \u201c'+hit.name+'\u201d: '+l.brand+' '+l.model+' '+money(l.price):'NEW · '+l.brand+' '+l.model+' '+l.storage+' – '+money(l.price));
   if(searchMode())return;
   syncPanels();
   let i=gate.pn.findIndex(p=>p.brand===l.brand);
@@ -496,8 +521,8 @@ function renderBoard(){
   renderGate();
 }
 function clearSearch(){gate.q='';gate.sp=0;gate.f=F0();document.getElementById('q').value=''}
-function filterLabels(){
-  const f=gate.f,out=[],rm=(fn)=>fn;
+function filterLabels(ff){
+  const f=ff||gate.f,out=[];
   if(f.brand)out.push([f.brand,()=>f.brand='']);
   if(f.min||f.max)out.push([(f.min?money(f.min):'Any')+' – '+(f.max?money(f.max):'Any'),()=>{f.min='';f.max=''}]);
   if(f.conds.length)out.push(['Grade '+f.conds.join('/'),()=>f.conds=[]]);
@@ -506,8 +531,10 @@ function filterLabels(){
   if(f.unlocked)out.push(['Unlocked',()=>f.unlocked=false]);
   if(f.tested)out.push(['Tested',()=>f.tested=false]);
   if(f.photos)out.push(['With photos',()=>f.photos=false]);
+  if(f.sort!=='new')out.push([({low:'Cheapest first',high:'Priciest first',near:'My area first'})[f.sort],()=>f.sort='new']);
   return out;
 }
+function describeSearch(q,f){return[q?'\u201c'+q+'\u201d':null,...filterLabels(f).map(x=>x[0])].filter(Boolean).join(' · ')||'Everything'}
 function renderGate(){
   const g=document.getElementById('gate');g.textContent='';
   const shown=searchMode()?[]:gate.pn.map(p=>p.brand);
@@ -524,6 +551,7 @@ function renderGate(){
   fb.textContent='';fb.append('⚙ Filters');if(n)fb.append(el('b',{},String(n)));fb.className='fbtn'+(n?' on':'');
   const fc=document.getElementById('fchips');fc.textContent='';
   filterLabels().forEach(([t,fn])=>fc.append(el('button',{class:'fchip',title:'Remove filter',onclick:()=>{fn();gate.sp=0;renderBoard()}},t)));
+  if(searchMode())fc.append(el('button',{class:'fchip save',onclick:saveCurrentSearch},'☆ Save this search'));
   document.getElementById('hint').textContent=searchMode()?'Showing matches from every brand – clear the search and filters or tap Auto to go back to cycling.':gate.pins.length?'Holding '+gate.pins.join(' & ')+' – paging through all their posts. Tap a brand again or Auto to release.':'Each platform pages through all of one brand’s posts before handing off to the next. Tap a brand to hold it (up to two); hover the board to pause.';
 }
 function tick(){
@@ -611,6 +639,7 @@ function openDetail(id,silent){
           mine?null:cb,
           el('button',{class:'btn ghost sm',onclick:()=>{toggleFav(id);openDetail(id,true)}},faved?'♥ Saved':'♡ Save'),
           mine?null:el('button',{class:'btn ghost sm',onclick:()=>guardProfile(()=>openReport(l))},'⚑ Report')),
+        mine?null:buyerTips(),
         mine?el('div',{style:'margin-top:14px;padding-top:12px;border-top:1px solid var(--line)'},el('div',{class:'sec-h',style:'margin-top:0'},'Manage your listing'),
           el('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},
             el('button',{class:'btn sec sm',onclick:()=>openSell(l)},'Edit'),
@@ -622,6 +651,25 @@ function openDetail(id,silent){
   ],{wide:true,live:()=>openDetail(id,true)});
 }
 
+function buyerTips(){
+  const li=t=>el('li',{},t);
+  return el('details',{class:'tips'},el('summary',{},'Before you buy – quick checklist'),el('ul',{},
+    li('Meet somewhere busy and well lit: a mall, bank lobby or police-station “safe trade” area. Bring a friend if you can.'),
+    li('Check the IMEI (dial *#06#) matches the box and Settings. Ask the seller to sign out of Apple ID / Google and remove the activation lock in front of you.'),
+    li('Check battery health, touch, both cameras, speakers, charging and the SIM slot. Look for screen burn-in and replaced parts.'),
+    li('Pay only after you’re happy. Confirm any GCash/Maya payment in your own app, not from a screenshot.')));
+}
+function openInfo(kind){
+  const P=(t)=>el('p',{},t),H=(t)=>el('h3',{},t),L=(...a)=>el('ul',{},a.map(x=>el('li',{},x)));
+  const pages={
+    safety:['Safety tips',[P('Deals happen directly between people, so a few habits keep you safe.'),H('If you are buying'),L('Meet in a busy public place in daylight. Bring someone with you.','Check the IMEI (dial *#06#) and make sure it matches the box and Settings > About.','Make sure the previous owner has signed out of Apple ID / Google and removed activation lock before you pay.','Test the screen, cameras, speakers, charging, SIM slot and battery health.','Be wary of prices far below the market, sellers who rush you, or anyone who wants a deposit or to move the deal off the platform.'),H('If you are selling'),L('Release the phone only after the money is in your own account. Never trust a payment screenshot.','Remove your accounts and factory reset before handing over.','Give the buyer time to test the phone. Meet in public.'),H('Reporting'),P('Use the ⚑ Report button on any listing for scams, stolen or blacklisted phones, or misleading details.')]],
+    terms:['Terms of use',[el('div',{class:'note'},'Starting-point terms for a small peer-to-peer board, not legal advice. Have a lawyer review them before you launch publicly.'),H('1. What Tech Terminal is'),P('A board where people list and find used phones. Tech Terminal is not a party to any sale, does not hold money or goods, and does not inspect phones.'),H('2. Who can use it'),P('You must be 18 or older and responsible for what you post.'),H('3. Listings'),L('Describe the phone honestly, with real photos of the actual unit.','No stolen, blacklisted, counterfeit or activation-locked phones.','One listing per phone. You may edit, mark sold or remove it at any time. Listings expire after 30 days unless bumped.'),H('4. Deals'),P('Prices, payment and meeting arrangements are between buyer and seller. You use the board at your own risk and should follow the safety tips.'),H('5. Reviews and reports'),P('Reviews must come from real dealings and be truthful. Moderators may hide listings or remove content that breaks these terms.'),H('6. No warranty, limited liability'),P('The board is provided as is. To the extent allowed by law, the operators are not liable for losses from deals made through it.'),H('7. Changes'),P('These terms may change; continuing to use the board means you accept the updated terms.')]],
+    privacy:['Privacy notice',[el('div',{class:'note'},'Starting-point notice, not legal advice. Review it against the Data Privacy Act and any other laws that apply to you before launch.'),H('What we store'),L('Your profile: display name, city, contact, bio, avatar colour.','Your listings, photos and reviews.','Private to you: saved phones and saved searches.'),H('Who can see it'),L('Profiles, listings, photos and reviews are visible to other signed-in users.','The contact detail on a listing is visible to signed-in users who tap “Show contact”.','Saved phones and searches are private to you.'),H('How it’s used'),P('Only to run the board. No ads, no selling of data, no tracking beyond what the hosting platform itself records.'),H('Your choices'),P('Edit your profile any time. “Delete my profile & data” in Edit profile removes your profile, listings, photos, reviews and saved items.'),H('Demo copy'),P('On the public demo site, everything you enter stays in your own browser and is never sent anywhere.')]]
+  };
+  const [title,body]=pages[kind];
+  show([el('div',{class:'info'},el('h2',{},title),...body,el('div',{class:'acts'},el('button',{class:'btn',onclick:close_},'Close')))]);
+}
+document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openInfo(b.dataset.i));
 function openReport(l){
   const reason=el('select',{},['Scam or fake listing','Stolen or blacklisted phone','Wrong or misleading details','Offensive content','Other'].map(x=>el('option',{value:x},x)));
   const det=el('textarea',{rows:3,placeholder:'What should a moderator know? (optional)',maxlength:300});
@@ -644,8 +692,19 @@ document.getElementById('adminBtn').onclick=()=>openAdmin();
 // ---------- favourites ----------
 function openFavs(){
   const ls=favs.map(id=>listings.find(l=>l.id===id)).filter(Boolean);
-  show([el('h2',{},'Saved phones'),el('p',{class:'sub'},'Your private shortlist.'),
-    ...(ls.length?ls.map(l=>el('div',{class:'prow',onclick:()=>openDetail(l.id)},el('div',{class:'m'},el('b',{},l.brand+' '+l.model+' · '+l.storage),el('small',{},(live(l)?money(l.price):'No longer available')+' · '+sellerName(l))),el('div',{class:'a'},el('button',{class:'btn ghost sm',onclick:e=>{e.stopPropagation();toggleFav(l.id);openFavs()}},'Remove')))):[el('div',{class:'empty-s'},'Nothing saved yet. Tap ♡ Save on a listing.')])],{live:openFavs,silent:true});
+  show([el('h2',{},'Saved'),el('p',{class:'sub'},'Your private shortlist and searches.'),
+    el('div',{class:'sec-h'},'Phones'),
+    ...(ls.length?ls.map(l=>el('div',{class:'prow',onclick:()=>openDetail(l.id)},el('div',{class:'m'},el('b',{},l.brand+' '+l.model+' · '+l.storage),el('small',{},(live(l)?money(l.price):'No longer available')+' · '+sellerName(l))),el('div',{class:'a'},el('button',{class:'btn ghost sm',onclick:e=>{e.stopPropagation();toggleFav(l.id);openFavs()}},'Remove')))):[el('div',{class:'empty-s'},'Nothing saved yet. Tap ♡ Save on a listing.')]),
+    el('div',{class:'sec-h'},'Searches'),
+    ...(searches.length?searches.map(s=>el('div',{class:'prow',onclick:()=>{gate.pins=[];gate.q=s.q||'';gate.f={...F0(),...JSON.parse(JSON.stringify(s.f||{}))};gate.sp=0;document.getElementById('q').value=gate.q;renderBoard();close_();document.getElementById('board').scrollIntoView({behavior:'smooth',block:'center'})}},el('div',{class:'m'},el('b',{},s.name),el('small',{},'Tap to show on the board')),el('div',{class:'a'},el('button',{class:'btn ghost sm',onclick:e=>{e.stopPropagation();searches=searches.filter(x=>x.id!==s.id);backend.saveSearches(searches);openFavs()}},'Delete')))):[el('div',{class:'empty-s'},'No saved searches. Search or filter the board, then tap “Save this search”. You\u2019ll get an alert here when a new match is posted while the page is open.')])
+  ],{live:openFavs,silent:true});
+}
+function saveCurrentSearch(){
+  const name=describeSearch(gate.q,gate.f);
+  if(searches.some(s=>s.name===name))return toast('You already saved this search.');
+  if(searches.length>=10)return toast('You can keep up to 10 saved searches.');
+  searches.push({id:'s'+Date.now().toString(36),name,q:gate.q,f:JSON.parse(JSON.stringify(gate.f)),ts:Date.now()});
+  backend.saveSearches(searches);toast('Saved. You\u2019ll get an alert here when a new match is posted while the page is open.');
 }
 document.getElementById('favBtn').onclick=openFavs;
 
@@ -691,6 +750,8 @@ function reviewForm(sid,mineRv){
 }
 function openProfileForm(first,next){
   const old=myProfile();
+  const agree=el('input',{type:'checkbox'});
+  const agreeBlock=el('div',{style:'margin-top:10px'},el('details',{class:'tips'},el('summary',{},'The short version of the rules'),el('ul',{},el('li',{},'Describe phones honestly, with real photos.'),el('li',{},'No stolen, blacklisted or counterfeit phones.'),el('li',{},'Deals are between you and the other person – follow the safety tips.'),el('li',{},'You can delete your profile and data any time.'))),el('label',{class:'chk'},agree,'I agree to the Terms of use and Privacy notice (full text in the page footer).'));
   let color=(old&&old.color)||COLORS[Math.floor(Math.random()*COLORS.length)];
   const f={name:el('input',{maxlength:30,placeholder:'Shown on your listings',value:old?old.name:'',autocomplete:'nickname'}),
     city:el('input',{maxlength:40,placeholder:'e.g. Quezon City',value:old?old.city||'':''}),
@@ -702,6 +763,7 @@ function openProfileForm(first,next){
   const save=el('button',{class:'btn',onclick:async()=>{
     const name=f.name.value.trim();
     if(name.length<2)return err.textContent='Pick a display name (2–30 characters).';
+    if(first&&!agree.checked)return err.textContent='Please accept the Terms and Privacy notice to continue.';
     save.disabled=true;
     try{
       await backend.saveProfile({name,city:f.city.value.trim(),contact:f.contact.value.trim(),bio:f.bio.value.trim(),color,joined:(old&&old.joined)||Date.now()});
@@ -713,7 +775,8 @@ function openProfileForm(first,next){
     el('label',{},'Display name'),f.name,
     el('div',{class:'grid2'},el('div',{},el('label',{},'City / area'),f.city),el('div',{},el('label',{},'Preferred contact'),f.contact)),
     el('label',{},'About you'),f.bio,el('label',{},'Avatar colour'),sw,
-    err,el('div',{class:'acts'},el('button',{class:'btn ghost',onclick:close_},first?'Maybe later':'Cancel'),save)]);
+    first?agreeBlock:null,err,el('div',{class:'acts'},el('button',{class:'btn ghost',onclick:close_},first?'Maybe later':'Cancel'),save),
+    first?null:el('div',{style:'margin-top:22px;padding-top:14px;border-top:1px solid var(--line)'},el('div',{class:'sec-h',style:'margin-top:0'},'Privacy'),el('p',{class:'sub'},'Deletes your profile, listings, photos, reviews and saved items. This can\u2019t be undone.'),confirmBtn('Delete my profile & data','danger',async()=>{await backend.deleteMine();close_();toast('Your data has been deleted.')}))]);
 }
 
 // ---------- filters ----------
@@ -725,7 +788,7 @@ function openFilters(){
   const chk=(key,label)=>{const c=el('input',{type:'checkbox'});c.checked=f[key];c.onchange=()=>{f[key]=c.checked;upd()};return el('label',{class:'chk'},c,label)};
   const conds=el('div',{style:'display:flex;gap:8px;flex-wrap:wrap'},Object.entries(CONDS).map(([k,v])=>{const c=el('input',{type:'checkbox'});c.checked=f.conds.includes(k);c.onchange=()=>{f.conds=c.checked?f.conds.concat(k):f.conds.filter(x=>x!==k);upd()};return el('label',{class:'chk'},c,v)}));
   const batt=el('input',{type:'number',min:1,max:100,placeholder:'e.g. 85',value:f.batt});batt.oninput=()=>{f.batt=batt.value;upd()};
-  const sort=el('select',{},[['new','Newest first'],['low','Price: low to high'],['high','Price: high to low']].map(([v,l])=>el('option',{value:v},l)));sort.value=f.sort;sort.onchange=()=>{f.sort=sort.value;upd()};
+  const sort=el('select',{},[['new','Newest first'],['low','Price: low to high'],['high','Price: high to low'],['near','My area first']].map(([v,l])=>el('option',{value:v},l)));sort.value=f.sort;sort.onchange=()=>{f.sort=sort.value;upd()};
   show([el('h2',{},'Filters'),el('p',{class:'sub'},'Results show on the board, across all brands.'),
     el('label',{},'Brand'),sel('brand',BRANDS,'Any brand'),
     el('label',{},'Price (₱)'),el('div',{class:'rng'},num('min','Min'),num('max','Max')),
