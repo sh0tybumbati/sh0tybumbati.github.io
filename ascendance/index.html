@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascendance: a tour of the big features — Sh0ty</title>
+    <meta name="description" content="Ascendance is a Rust and Bevy voxel survival game driven by cards. A tour: a world you can dig anywhere, layered mountains, rivers and tides, farming, fire and shelter.">
+    <meta name="theme-color" content="#0d0c0b">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://sh0tybumbati.github.io/ascendance/">
+    <meta property="og:title" content="Ascendance: a tour of the big features">
+    <meta property="og:description" content="A Rust and Bevy voxel survival game driven by cards: dig anywhere, layered mountains, rivers and tides, farming, fire and shelter.">
+    <meta property="og:image" content="https://sh0tybumbati.github.io/ascendance/img/hero.jpg">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="900">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sh0tybumbati">
+    <meta name="twitter:creator" content="@sh0tybumbati">
+    <meta name="twitter:title" content="Ascendance: a tour of the big features">
+    <meta name="twitter:description" content="A Rust and Bevy voxel survival game driven by cards: dig anywhere, layered mountains, rivers and tides, farming, fire and shelter.">
+    <meta name="twitter:image" content="https://sh0tybumbati.github.io/ascendance/img/hero.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="note-page">
+    <div class="grain" aria-hidden="true"></div>
+    <header class="note-top">
+        <a class="mono" href="../">&larr; sh0tybumbati</a>
+        <span class="mono">In development</span>
+    </header>
+    <article class="note project">
+        <p class="mono kicker">Project · Rust + Bevy 0.20 · voxel survival</p>
+        <h1>Ascendance</h1>
+        <figure class="lead-shot"><img src="img/hero.jpg" alt="A river winding through a golden meadow toward a forest of low-poly trees"><figcaption>A river in the golden hills. Every picture on this page is from the current build, with the interface switched off.</figcaption></figure>
+        <p>Ascendance is a survival game where the world is made of things you can dig, saw, carve, dam and plant. Rivers run downhill and tides rise. Crops need water. A log you fell stays a log until you saw it.</p>
+        <p>Underneath, every tree species, recipe, creature, building and law of the world is a card in a deck of plain JSON files. Change the deck and you change the game. The code is not public yet, so this page is the tour.</p>
+
+        <h2>Everything is a card</h2>
+        <p>Biomes, terrain curves, survival gauges, creatures, bodies, recipes, buildings and now crops are cards. Two decks ship. One is the full game, a magic-and-survival RPG. The other is Frostbound, a cut-back winter game where wood matters most. An in-game grimoire browses every card and has a tab that lists the ones that are wrong.</p>
+        <p>The engine knows nothing about wheat or wolves. Adding a crop meant writing a card, not a patch.</p>
+
+        <h2>A world you can dig anywhere</h2>
+        <figure><img src="img/lake-forest.jpg" alt="Low-poly forest around a lake in golden grass" loading="lazy"><figcaption>Terrain, loose heaps and carved bits share one physical world</figcaption></figure>
+        <p>The ground comes in three sizes. Terrain voxels are half a metre wide and ten centimetres tall. Loose material, such as dirt, sand and gravel, forms heaps of ten-centimetre cubes that fall and settle. Carved detail goes down to five-centimetre bits.</p>
+        <p>So you can dig anywhere. You can saw or split a log at any heap and chisel bits off it. A felled tree is a loose body that tumbles. Fire spreads through wood, and structures need support or they fall. Solids are pieces: a plank is a plank. Only loose things, like sand and water, are measured by volume.</p>
+
+        <h2>Mountains with a geology</h2>
+        <figure><img src="img/peak.jpg" alt="A pale marble peak rising above pine slopes" loading="lazy"><figcaption>A marble peak over pine slopes</figcaption></figure>
+        <p>Rock lies in layers, with faults and weathering, so a cliff shows its history: slate, sandstone, marble, terracotta. The tallest peak in my test world stands more than 300 metres high, with ridges and gullies instead of a single cone.</p>
+        <figure><img src="img/peak-ridge.jpg" alt="The same peak seen over a sandy ridge" loading="lazy"><figcaption>The same peak over a ridge</figcaption></figure>
+
+        <h2>Water that moves</h2>
+        <figure><img src="img/river.jpg" alt="A shallow river running between golden banks and pines" loading="lazy"><figcaption>Rivers are traced from the map, then cut into the ground</figcaption></figure>
+        <p>Lakes fill every pit. Rivers follow the land down to the sea. A water table decides where springs rise and where the ground is wet, and rain falls on all of it.</p>
+        <p>Then you can use it. Dig a channel and water runs into it. Close a sluice gate and it stops. Put a water wheel in the current and it turns. Flood a sunken field and you have a paddy. The current pushes a swimmer, the sea rises and falls about two metres twice a day, and waves roll in and push you up the shore.</p>
+        <figure><img src="img/water-wheel.jpg" alt="A wooden water wheel standing in a river" loading="lazy"><figcaption>A water wheel in a river. Its speed follows the current</figcaption></figure>
+        <figure><img src="img/paddies.jpg" alt="A chain of flooded paddies fed by a channel, seen from above" loading="lazy"><figcaption>A channel feeding a chain of paddies, from above</figcaption></figure>
+
+        <h2>Farming</h2>
+        <figure><img src="img/furrows.jpg" alt="A patch of turned, furrowed farmland" loading="lazy"><figcaption>A hoe turns turf into farmland. It is a real edit to the ground and it saves</figcaption></figure>
+        <p>Wield a hoe and the ground under it becomes furrowed farmland. Sow a seed on it. Wheat, rice and onion each grow through four stages, and how fast depends on water. Wheat and onion want damp soil or rain, and they drown if they stand in water. Rice wants a flooded paddy.</p>
+        <figure><img src="img/wheat-stages.jpg" alt="Wheat shown at four stages from seedling to ripe" loading="lazy"><figcaption>Wheat at four stages, seedling to ripe</figcaption></figure>
+        <p>A roof keeps the rain off a crop. A crop with no water wilts after half a game day and dies after two, but water brings a wilted one back. Time passes while you are away, so a watered field keeps growing and a dry one does not. A ripe crop gives food and seed for the next sowing.</p>
+        <figure><img src="img/wilt.jpg" alt="Wheat plots: healthy, wilting and dead, with a row of wheat stages behind" loading="lazy"><figcaption>Healthy, wilting and dead wheat</figcaption></figure>
+        <figure><img src="img/field.jpg" alt="A field of ripe wheat, green wheat and onions on a dirt headland in a meadow" loading="lazy"><figcaption>A field of ripe wheat, young wheat and onions</figcaption></figure>
+        <figure><img src="img/rice-paddy.jpg" alt="Rice at four stages standing in a flooded paddy" loading="lazy"><figcaption>Rice in a flooded paddy, young to ripe</figcaption></figure>
+
+        <h2>Fire, shelter and the weather</h2>
+        <p>There are gauges for food, water, warmth, stamina and mana. A day and night clock brings weather with it. A fire needs fuel, spreads through what it can burn, and goes out in rain. A shelter check looks at your real walls and roof: a roof keeps rain off you and off your crops.</p>
+
+        <h2>Bodies, hunting and places</h2>
+        <p>Deer, elk, boar, wolves, bears, hares and foxes are built from jointed bits with hide, fat, meat and bone inside. A knife gives you hide, meat and bone, and a carcass rots in stages. Towns and buildings are stamped from cards for layout and style, with furnished rooms, timber frames, chimneys and weathering. Dungeons are carved into the terrain.</p>
+
+        <h2>The look</h2>
+        <figure><img src="img/forest-light.jpg" alt="Tall pines and golden-leaf trees catching low sun on a hillside" loading="lazy"><figcaption>Low-poly trees, long shadows, peach haze</figcaption></figure>
+        <p>The target is a miniature world with a diorama feel: golden grass, tiered conifers, a peach haze that softens the distance. Terrain textures are drawn in the shader, trees fade into low-poly stand-ins with distance, and grass and foliage sway in the wind.</p>
+
+        <h2>Under the hood</h2>
+        <ul>
+            <li>Rust and Bevy 0.20, with WESL shaders.</li>
+            <li>Content as JSON cards, checked when the deck loads, with cross-references between cards.</li>
+            <li>About 2,600 automated tests, plus a bot that drives the real game and takes the pictures, including the ones on this page.</li>
+        </ul>
+    </article>
+    <footer class="footer"><div class="footer-row"><span class="mono">&copy; 2026 Sh0tybumbati</span><span class="footer-links"><a class="mono" href="https://x.com/sh0tybumbati" target="_blank" rel="noopener">X / @sh0tybumbati</a><a class="mono" href="../#notes">More notes</a></span></div></footer>
+</body>
+</html>
