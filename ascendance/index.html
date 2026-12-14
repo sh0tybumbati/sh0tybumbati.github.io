@@ -33,13 +33,30 @@
     <article class="note project">
         <p class="mono kicker">Project · Rust + Bevy 0.20 · voxel survival</p>
         <h1>Ascendance</h1>
-        <figure class="lead-shot"><img src="img/hero.jpg" alt="A river winding through a golden meadow toward a forest of low-poly trees"><figcaption>A river in the golden hills. Every picture on this page is from the current build, with the interface switched off.</figcaption></figure>
+        <figure class="lead-shot"><img src="img/hero.jpg" alt="A river winding through a golden meadow toward a forest of low-poly trees"><figcaption>A river in the golden hills. The world shots on this page are from the current build, with the interface switched off.</figcaption></figure>
         <p>Ascendance is a survival game where the world is made of things you can dig, saw, carve, dam and plant. Rivers run downhill and tides rise. Crops need water. A log you fell stays a log until you saw it.</p>
         <p>Underneath, every tree species, recipe, creature, building and law of the world is a card in a deck of plain JSON files. Change the deck and you change the game. The code is not public yet, so this page is the tour.</p>
 
         <h2>Everything is a card</h2>
-        <p>Biomes, terrain curves, survival gauges, creatures, bodies, recipes, buildings and now crops are cards. Two decks ship. One is the full game, a magic-and-survival RPG. The other is Frostbound, a cut-back winter game where wood matters most. An in-game grimoire browses every card and has a tab that lists the ones that are wrong.</p>
+        <figure><img src="img/grimoire-crops.jpg" alt="The Grimoire card browser showing the wheat card opened beside the onion and rice cards" loading="lazy"><figcaption>The Grimoire, filtered to crops, with the wheat card open</figcaption></figure>
+        <p>Biomes, terrain curves, survival gauges, creatures, bodies, recipes, buildings and now crops are cards. Two decks ship. One is the full game, a magic-and-survival RPG. The other is Frostbound, a cut-back winter game where wood matters most. The main deck holds 671 cards.</p>
         <p>The engine knows nothing about wheat or wolves. Adding a crop meant writing a card, not a patch.</p>
+        <p>The Grimoire is the in-game browser for them. It is a tarot-style book with foil cards, filters by kind, the card's own JSON and the file it came from. A Problems tab lists every card that does not check out, and right now it is empty.</p>
+
+        <h2>The Forge</h2>
+        <figure><img src="img/forge-deer.jpg" alt="The Forge editor showing the deer creature card, valid, with a rest-pose preview and a walking gait viewer" loading="lazy"><figcaption>The Forge on the deer card: checked by the game's own rules, with a live preview and a gait viewer</figcaption></figure>
+        <p>The Forge is a separate editor for building content. It reads the game's own code to parse and validate cards, so it can never disagree with the game about what a card is. Edit a card as a form or as raw JSON, and a bad value is refused with the game's own error message.</p>
+        <p>It previews what it edits. A creature shows its body at rest and walking, with its drops and behaviour. Buildings show a floor plan and a 3D cutaway. A map view places sites and biomes from the cards you are editing. A voxel model editor has draw, box and sphere tools, mirroring, and a slice view that peels a creature layer by layer: hide, fat, meat, bone. Parts snap together into blueprints for tools and weapons.</p>
+        <p>A health page checks balance: the survival budget, armour against creatures, the weapon ladder, coin against prices, recipes nobody can reach. Everything also runs from the command line, so a script, or an AI assistant like Claude, can build a model or render a card to an image without opening a window.</p>
+
+        <h2>A world with a history</h2>
+        <figure><img src="img/new-world.jpg" alt="The New world screen with a seed and settings for land, mountains, hills, temperature, rainfall and more" loading="lazy"><figcaption>Choosing a world: a seed and twelve settings</figcaption></figure>
+        <p>You choose a seed and dial in the land: how much of it is land, how high the mountains, how wet and how warm, how many caves, ravines, ore veins, settlements and creatures. A map preview shows it before you commit.</p>
+        <figure><img src="img/atlas-political.jpg" alt="The world atlas in political view, showing kingdom borders, trade roads and a chronicle of events beside the map" loading="lazy"><figcaption>The atlas, political lens: borders, roads and the chronicle, 100 years in</figcaption></figure>
+        <p>The world is a sphere, laid out as an atlas. Before you arrive, it runs its history. The saved world on this page ran for 100 years and ended with about 10,000 people living (20,000 born over the age), 16 wars and 1,044 bloodlines. Its chronicle has 709 entries, from plagues to bandit camps on busy roads to a farmer killed by a snow stalker, and each one is a link that jumps the map to the place.</p>
+        <p>The atlas has seven lenses on one map: terrain, political, influence, ki, entities, hydrology and economy. You can zoom, pan, click a town or a caravan to inspect it, step the clock forward by a month, a year or ten years, and then press Enter World to stand in it.</p>
+        <figure><img src="img/atlas-hydrology.jpg" alt="The world atlas in the hydrology lens, showing rivers, aquifers and springs in blue" loading="lazy"><figcaption>The hydrology lens: springs, rivers, aquifers and the water table</figcaption></figure>
+        <figure><img src="img/atlas-worlds.jpg" alt="The saved worlds list with a whole-world map and the start of its chronicle" loading="lazy"><figcaption>Saved worlds, with the whole globe and the latest of its chronicle</figcaption></figure>
 
         <h2>A world you can dig anywhere</h2>
         <figure><img src="img/lake-forest.jpg" alt="Low-poly forest around a lake in golden grass" loading="lazy"><figcaption>Terrain, loose heaps and carved bits share one physical world</figcaption></figure>
@@ -54,8 +71,7 @@
         <h2>Water that moves</h2>
         <figure><img src="img/river.jpg" alt="A shallow river running between golden banks and pines" loading="lazy"><figcaption>Rivers are traced from the map, then cut into the ground</figcaption></figure>
         <p>Lakes fill every pit. Rivers follow the land down to the sea. A water table decides where springs rise and where the ground is wet, and rain falls on all of it.</p>
-        <p>Then you can use it. Dig a channel and water runs into it. Close a sluice gate and it stops. Put a water wheel in the current and it turns. Flood a sunken field and you have a paddy. The current pushes a swimmer, the sea rises and falls about two metres twice a day, and waves roll in and push you up the shore.</p>
-        <figure><img src="img/water-wheel.jpg" alt="A wooden water wheel standing in a river" loading="lazy"><figcaption>A water wheel in a channel. Its speed follows the current</figcaption></figure>
+        <p>Then you can use it. Dig a channel and water runs into it. Close a sluice gate and it stops. Flood a sunken field and you have a paddy. The current pushes a swimmer, the sea rises and falls about two metres twice a day, and waves roll in and push you up the shore.</p>
         <figure><img src="img/paddies.jpg" alt="A chain of flooded paddies fed by a channel, seen from above" loading="lazy"><figcaption>A channel feeding a chain of paddies, from above</figcaption></figure>
 
         <h2>Farming</h2>
