@@ -138,6 +138,21 @@ a.tile:hover { transform: translateY(-6px); border-color: var(--c); box-shadow: 
 .t-kleros .media { min-height: 26rem; }
 .t-asc .media { min-height: 17rem; }
 .t-flap .media, .t-dim .media { min-height: 11rem; }
+/* A tile whose picture is a slow crossfade of several (Ascendance): the slides stack, each fades in as the last fades out. */
+.media.slides { position: relative; overflow: hidden; }
+.media.slides .slide {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    opacity: 0; animation: slideshow 24s infinite;
+}
+.media.slides .slide:nth-child(2) { animation-delay: 6s; }
+.media.slides .slide:nth-child(3) { animation-delay: 12s; }
+.media.slides .slide:nth-child(4) { animation-delay: 18s; }
+@keyframes slideshow { 0% { opacity: 0; } 4%, 25% { opacity: 1; } 29%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .media.slides .slide { animation: none; }
+    .media.slides .slide:first-child { opacity: 1; }
+    .media.slides .slide:not(:first-child) { display: none; }
+}
 .media-light { background-color: #fbfbf9; background-size: 100% auto; background-position: center; background-repeat: no-repeat; }
 a.tile:hover .media { transform: scale(1.05); }
 
